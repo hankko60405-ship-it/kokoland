@@ -97,6 +97,7 @@ section.page{display:none}section.page.on{display:block}
 @media(max-width:900px){.ag{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}.arctop{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.ag .it img{transition:none}}
+.hero0{min-height:calc(100vh - 44px);display:grid;place-items:center;background:#fff}.hero0 .spin{margin:0;width:min(46vw,420px)}
 .cover{margin:0 auto 36px;text-align:center}
 .book{display:block;width:min(100%,440px);margin:0 auto;box-shadow:0 1px 0 #0000000d,0 18px 40px -18px #0000004d,inset 0 0 0 1px #0000000d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .intro .book img{width:100%;margin:0}
@@ -224,12 +225,11 @@ const HAS=[1,2,3,4,6,7];
 const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[5]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[5]} 0%,${c[5]}99 45%,#e9e9e9 100%)"></div></div>`;
 const NP0=23;
 const SP=[];
+SP.push(`<div class="hero0"><button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button></div>`);
 SP.push(`<div class="sp"><div class="t"><img class="logo" src="img/cut/logo-kokoland.png" alt="KOKOLAND"><p class="d">以虛擬國度來供奉，一個信仰、習慣、感恩的心，以及享受生活、吃飽、睡飽，生活不就是這樣嗎？</p><p class="d">一個不用害怕、每個人都被喜歡的地方。</p><div class="dots" aria-label="KOWALI 三位島主"><a href="#about" title="Wawa">W</a><a href="#about" title="Lili">L</a><a href="#about" title="Koko">K</a></div><a class="go" href="#p-1">翻開這本書 →</a><span class="no">BOOK・KOWALI 2026</span></div><div class="i"><a href="#p-1" aria-label="翻開《可可國度》"><img src="img/book/cover.jpg" alt="《可可國度》書的封面：手繪的可可國度插畫"></a></div></div>`);
 SP.push(`<div class="sp"><div class="t"><h2>Read</h2><p class="sub">可可國度・首版</p><p class="d">書的七個章節，就是《可可圓舞曲》的七支舞。</p><a class="go" href="#p-1">一頁一頁翻 →</a><span class="no">${NP0} PAGES</span></div><div class="i"><a href="#p-12" aria-label="翻到第 12 頁"><img src="img/book/p12.jpg" alt="《可可國度》翻書照：Welcome to KOKO LAND 頁" loading="lazy"></a></div></div>`);
 C.forEach(c=>SP.push(`<div class="sp"><div class="t"><h2>Chapter ${c[0]}</h2><p class="sub">${c[1]}</p><p class="d"><b>${c[2]}</b>　${c[3]}</p><p class="d">拍攝地點：${c[4]}</p><a class="go" href="#ch-${c[0]}">看這一章 →</a><span class="no">CHAPTER ${c[0]} / 7</span></div><div class="i${HAS.includes(c[0])?' fit':''}"><a href="#ch-${c[0]}" aria-label="Chapter ${c[0]}">${HAS.includes(c[0])?`<img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy">`:chCard(c)}</a></div></div>`));
-W.forEach(w=>SP.push(w[0]==='tomatocard'
- ?`<div class="sp"><div class="t"><h2 class="zh">${w[1]}</h2><p class="sub">${w[2]}</p><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i"><button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button></div></div>`
- :`<div class="sp"><div class="t"><h2${/[\u4e00-\u9fff]/.test(w[1])?' class="zh"':''}>${w[1]}</h2><p class="sub">${w[2]}</p><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i${w[4]?' fit':''}"><a href="#w-${w[0]}" aria-label="${w[1]}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></a></div></div>`));
+W.filter(w=>w[0]!=='tomatocard').forEach(w=>SP.push(`<div class="sp"><div class="t"><h2${/[\u4e00-\u9fff]/.test(w[1])?' class="zh"':''}>${w[1]}</h2><p class="sub">${w[2]}</p><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i${w[4]?' fit':''}"><a href="#w-${w[0]}" aria-label="${w[1]}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></a></div></div>`));
 $('#split').innerHTML=SP.join('');
 const A=[
  ['cut/logo-kokoland.png','KOKOLAND 標準字','L'],['arc/tom35.webp','番茄','M'],['arc/mini82.webp','小番茄 O','M'],['cut/tomato-front.png','番茄小卡・正面','M'],
