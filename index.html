@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOWALI 作品</title>
+<meta name="claude:search" content="A quiet white portfolio website for KOWALI, the three-person team behind KOKO LAND. A tiny top bar, the KOKOLAND logotype and a short statement lead to a slowly spinning tomato identity card and their hand-painted island illustration, used as a map whose seven pins open the seven dance chapters of their book, then a two-column grid of large square images of their posters, zines, figures, logo and boarding passes, each titled with a small category tag. Each work opens its own page, and an About page shows the members' boarding passes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#111;--soft:#8a8a8a;--tile:#f3f3f1;--line:#e6e6e6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(6px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;height:44px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+header .dot{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+header .name{font-weight:500}
+header nav{justify-self:end;display:flex;gap:22px}
+header nav a{min-height:44px;display:flex;align-items:center;color:var(--soft)}
+header nav a[aria-current]{color:var(--ink)}
+section.page{display:none}section.page.on{display:block}
+.intro{max-width:880px;margin:0 auto;padding:clamp(28px,5vw,56px) 16px clamp(28px,4vw,48px);text-align:center}
+.intro img{width:min(78%,520px);margin:0 auto 28px}
+.intro p{font-size:clamp(15px,1.5vw,18px);line-height:1.5;margin:0 auto;color:#3a3a3a;max-width:60ch}
+.intro p+p{margin-top:.6em;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 2px;border-top:1px solid var(--line)}
+.grid a{display:block}
+.sq{aspect-ratio:1;background:var(--tile);overflow:hidden;display:grid;place-items:center}
+.sq img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sq.fit img{object-fit:contain;width:78%;height:78%}
+.grid a:hover .sq img{transform:scale(1.03)}
+.cap{display:flex;align-items:flex-start;gap:8px;padding:8px 4px 0}
+.cap b{font:400 clamp(22px,2.4vw,32px)/1 "Instrument Serif","Noto Serif TC",serif;letter-spacing:-.01em}
+.cap small{font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+/* work detail */
+.work{padding:clamp(28px,5vw,56px) 16px 80px}
+.work .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto 40px}
+.work h1{font:400 clamp(44px,6vw,88px)/.9 "Instrument Serif","Noto Serif TC",serif;margin:0;letter-spacing:-.02em}
+.work .meta{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:12px}
+.work .desc{font-size:15px;line-height:1.7;color:#3a3a3a;max-width:52ch;align-self:end}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;max-width:1240px;margin:0 auto}
+.shots .wide{grid-column:1/-1}
+.shots .sq{aspect-ratio:auto;min-height:0}
+.shots img{width:100%;height:auto;background:var(--tile)}
+.next{display:flex;justify-content:space-between;max-width:1240px;margin:48px auto 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.next a{min-height:44px;display:flex;align-items:center}
+/* about */
+.about{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,56px) 16px 80px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+.about h1{font:400 clamp(44px,6vw,88px)/.9 "Instrument Serif",serif;margin:0 0 24px}
+.about p{font-size:15px;line-height:1.75;color:#3a3a3a;margin:0 0 1em}
+.about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;font-size:13px;margin:28px 0 0}
+.about dt{color:var(--soft);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}.about dd{margin:0}
+.about dd a{border-bottom:1px solid currentColor}
+.passes{display:grid;gap:28px}
+.passes img{width:100%;border:1px solid var(--line)}
+.passes figure{margin:0}
+.passes figcaption{font-size:13px;color:#3a3a3a;margin-top:8px}
+.passes figcaption b{font:400 20px "Instrument Serif",serif;margin-right:8px}
+.map{position:relative;max-width:760px;margin:0 auto}.map img{width:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pin i{width:12px;height:12px;border-radius:50%;background:#111;box-shadow:0 0 0 3px #fff;flex:none}
+.pin span{background:#fff;padding:3px 7px;border-radius:2px;opacity:.92}
+.pin:hover span,.pin:focus-visible span{background:#111;color:#fff;opacity:1}
+.maphint{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--soft);margin:14px 0 clamp(48px,8vw,100px)}
+@media(max-width:700px){.pin span{display:none}}
+.spin{display:block;margin:34px auto 0;width:min(240px,60%);aspect-ratio:773/701;perspective:1200px;background:none;border:0;padding:0;cursor:pointer}
+.c3{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;animation:turn 7s linear infinite}
+.spin.paused .c3{animation-play-state:paused}
+.c3 img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c3 .b{transform:rotateY(180deg)}
+@keyframes turn{to{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.c3{animation:none;transition:transform .6s}.spin.paused .c3{transform:rotateY(180deg)}}
+.map .seal{position:absolute;width:150px;right:-120px;bottom:6%;transform:rotate(8deg);z-index:2}
+@media(max-width:1060px){.map .seal{width:90px;right:-6px;bottom:-40px}}
+.tw{font:500 11px/1.5 ui-monospace,Menlo,"Courier New",monospace;letter-spacing:.02em}
+.ch{aspect-ratio:1;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;padding:5% 6%}
+.chtop{display:flex;justify-content:space-between;font-size:clamp(14px,2vw,26px);letter-spacing:.04em;color:#555;font-weight:400}
+.ch .tw{margin-top:4%;font-size:clamp(7px,.9vw,11px);white-space:nowrap;overflow:hidden}
+.orb{position:absolute;left:50%;top:58%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;filter:blur(2px)}
+.ch.big .tw{font-size:clamp(8px,1.2vw,14px)}
+.chg{border-top:0}.chg .ch{border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.sec{font:400 clamp(32px,4vw,52px)/1 "Instrument Serif",serif;margin:clamp(60px,9vw,120px) 16px 18px}
+.chimg{padding:0}.chimg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}.chfull{display:block;width:100%;max-width:400px;margin:0 auto;border:1px solid var(--line)}.src{font-size:12px;color:var(--soft);text-align:center;margin-top:12px}.src a{color:inherit}
+.chwrap{max-width:720px;margin:0 auto}.todo{font-size:12px;color:var(--soft);text-align:center;border:1px dashed var(--line);padding:8px;margin-top:12px}
+.err{min-height:70vh;display:grid;place-content:center;text-align:center;gap:14px;padding:40px 16px}.err .tw{font-size:clamp(14px,2vw,20px);color:#111}.err p{margin:0;color:var(--soft)}.err a{font-size:11px;letter-spacing:.08em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.boot{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-content:center;text-align:center;transition:opacity .5s}.boot.off{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.boot{transition:none}}
+footer{border-top:1px solid var(--line);padding:18px 16px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr);gap:36px}.work .head,.about{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:minmax(0,1fr)}header nav{gap:12px}}
+@media(prefers-reduced-motion:reduce){.sq img{transition:none}}
+</style>
+</head>
+<body>
+<div class="boot" id="boot" aria-hidden="true"><p class="tw">Welcome to KOKOLAND&lt;3<br>kokoland.exe 載入中⋯</p></div>
+<header>
+ <a href="#work" aria-label="回到作品"><span class="dot"></span></a>
+ <a href="#work" class="name">KOWALI</a>
+ <nav id="nav"><a href="#work">Work</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+<section class="page" id="work">
+ <div class="intro">
+  <img src="img/cut/logo-kokoland.png" alt="KOKOLAND">
+  <p>以虛擬國度來供奉，一個信仰、習慣、感恩的心，以及享受生活、吃飽、睡飽，生活不就是這樣嗎？</p>
+  <p>一個不用害怕、每個人都被喜歡的地方。Don't be afraid, KOKO LAND people like you.</p>
+ <button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button>
+ </div>
+ <div class="map" id="map"><img class="seal" src="img/cut/seal.png" alt="" aria-hidden="true"><img src="img/kokoland-main.jpg" alt="KOKO LAND 手繪島嶼插畫，點地點可以看作品"></div>
+ <p class="maphint">點島上的七個地方，看《可可圓舞曲》的七個篇章</p>
+ <div class="grid chg" id="chgrid"></div>
+ <h2 class="sec">Work</h2>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="page" id="e404"><div class="err"><p class="tw">Error 404：感情 not found<br>青春.exe 已停止運作</p><p>不修正 bug，而是學著跟它共存。</p><a href="#work">← 回到島上</a></div></section>
+
+<section class="page" id="detail"><div class="work" id="workbody"></div></section>
+
+<section class="page" id="about"><div class="about">
+ <div>
+  <h1>About</h1>
+  <p>大家好，我們是 KOWALI，來自（神秘）小島可可國度。我們的身分很多，簡稱叫 Wawa、Lili、Koko，三個名字合起來就是 KOWALI。</p>
+  <p>2026 年以 Remember KOKO 勿忘可可參加臺北藝術書展草率季十週年，攤位 LB095。</p>
+  <dl>
+   <dt>Instagram</dt><dd><a href="https://www.instagram.com/kowali.666/">@kowali.666</a></dd>
+   <dt>Book fair</dt><dd>2026 草率季 LB095・3/6–3/8</dd>
+   <dt>Venue</dt><dd>臺北表演藝術中心</dd>
+  </dl>
+ </div>
+ <div class="passes" id="passes"></div>
+</div></section>
+</main>
+
+<footer><span>© 2026 KOWALI</span><span>Wawa・Lili・Koko</span></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* id, title, tag, cover, fit cover image?, description, detail images */
+const W=[
+ ['kokoland','可可國度','Illustration','kokoland-main.jpg',0,'可可國度的手繪主視覺。太陽、彩虹、番茄屋和海豹島民，一起住在這座不用害怕的小島上。',['kokoland-main.jpg']],
+ ['remember','Remember KOKO','Book fair 2026','rk-post.jpg',0,'勿忘可可，2026 草率季限定主題。攤位像一個不斷更新、又不斷失敗的青春模擬世界，不修 bug，而是學著跟它共存。打卡就能帶走每日限量 30 份小卡和 KOKOLAND 島民證書。',['rk-post.jpg','rk-figures.jpg','koko-book3.jpg','koko-book1.jpg']],
+ ['figures','Islanders','Object','rk-figures.jpg',0,'紫色的可可島民公仔，一大一小圍成一圈。',['rk-figures.jpg']],
+ ['cream','愛是 Cream','Zine 02','kk-cream1.jpg',0,'愛是什麼？愛就是 cream 啊！你這個小傻瓜。40 頁 A6 攝影書，收錄各地吃到的奶油甜點。This is a Kokoland Islander\'s Handbook — Enjoy with confidence.',['kk-cream1.jpg','kk-cream-alt.jpg','kk-cream3.jpg','kk-cream6.jpg','kk-cream9.jpg','kk-cream26.jpg','kk-cream38.jpg','kk-cream40.jpg']],
+ ['letters','Cream A–Z','Typeface','kk-letter1.jpg',0,'用奶油一筆一筆擠出 A 到 Z，拍攝去背後整理成一套字體，做成字母書。',['kk-letter1.jpg','kk-type.jpg']],
+ ['poster','Welcome Poster','Poster','kk-poster1.jpg',0,'這是哪裡？這是 KOKOLAND，給我吞一百顆番茄。攤位 A1 海報。',['kk-poster1.jpg']],
+ ['airline','KOWALI Airline','Print','ticket-koko.jpg',1,'三位島主的登機證，從 Taiwan 飛往 KOKO LAND。',['ticket-koko.jpg','ticket-wawa.jpg','ticket-lili.jpg']],
+ ['logo','勿忘可可','Logo','rk-logo-pink.jpg',0,'Remember KOKO 勿忘可可的標準字與圖騰，多種配色。',['rk-logo-green.jpg','rk-logo-pink.jpg','rk-logo-blue.jpg','rk-seal-blue.jpg','rk-tomato.jpg']],
+ ['tearoff','Koko is your mom','Poster','koko-book1.jpg',0,'Welcome to KOKO LAND 撕取海報，每一張都附 QR code。',['koko-book1.jpg']],
+ ['waltz','可可圓舞曲','B6 book','waltz-tomato.jpg',0,'要不要看一場音樂會啊？音樂會很容易睡著我不要！（給我站起來跳舞）B6 小書。',['waltz-tomato.jpg','waltz-warning.jpg']],
+ ['tomatocard','旋轉番茄','Identity card','cut/tomato-front.png',1,'可可國度的識別小卡。正面是 Koko-Land，背面是 KOKO LAND 和 Instagram QR code：一群清澈的海豹，趕快成為島民吧！',['cut/tomato-front.png','cut/tomato-back.png']]
+];
+$('#grid').innerHTML=W.map(w=>`<a href="#w-${w[0]}"><div class="sq${w[4]?' fit':''}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></div><div class="cap"><b>${w[1]}</b><small>${w[2]}</small></div></a>`).join('');
+const C=[
+ [1,'KOKOLAND KOPIBALA','準備序幕','淡淡舞配民族舞，個人 solo 畫面多。',41,25,'#9fd8e6'],
+ [2,'KOKOLAND KOSINBALE','國小','跳芭蕾，喊一二三四的老師，配古典鋼琴曲。',19,11,'#b8dca0'],
+ [3,'KONIGIROCK','國中叛逆感','重金屬。',62,80,'#f2b37a'],
+ [4,'KOWALI KAWAII','人際友好','恰恰舞，舞池風。',52,58,'#b9a6e0'],
+ [5,'Unko and Uncle','人際複雜面','奧迪西古典舞 2.0 速度版，配印度歌。',24,78,'#e8c27a'],
+ [6,'Dangerous KOKOMAN','格格不入','玩偶裝，有人機械舞、有人死魚舞，配機械歌。',85,40,'#9a9a9a'],
+ [7,'Wonder KOKOLAND','和平結尾','群舞，邪教風，以和為貴。',58,44,'#c47ab8']];
+$('#map').insertAdjacentHTML('beforeend',C.map(c=>`<a class="pin" href="#ch-${c[0]}" style="left:${c[4]}%;top:${c[5]}%"><i></i><span>Chapter ${c[0]}・${c[1]}</span></a>`).join(''));
+const tw='Welcome to KOKOLAND&lt;3 Welcome to KOKOLAND&lt;3';
+const HAS=[1,2,3,4,6,7];
+const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[6]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[6]} 0%,${c[6]}99 45%,#e9e9e9 100%)"></div></div>`;
+$('#chgrid').innerHTML=C.map(c=>`<a href="#ch-${c[0]}">${chCard(c)}<div class="cap"><b>${c[1]}</b><small>Chapter ${c[0]}</small></div></a>`).join('');
+function showCh(n){const i=C.findIndex(c=>c[0]===n),c=C[i],nx=C[(i+1)%7],pv=C[(i+6)%7];
+ $('#workbody').innerHTML=`<div class="head"><div><h1>Chapter ${c[0]}</h1><div class="meta">${c[1]}・可可圓舞曲</div></div><p class="desc"><b>${c[2]}</b>　${c[3]}</p></div><div class="chwrap">${chCard(c,1)}${HAS.includes(c[0])?'<p class="src">封面取自 <a href="https://www.instagram.com/kowali.666/">@kowali.666</a></p>':'<p class="todo">這一章的封面在 IG 上還沒找到，暫時用色塊</p>'}</div>
+ <div class="next"><a href="#ch-${pv[0]}">← Chapter ${pv[0]}</a><a href="#work">Island map</a><a href="#ch-${nx[0]}">Chapter ${nx[0]} →</a></div>`;}
+const P=[['ticket-koko.jpg','Ko♥ Koko','平面設計師、全天舉重訓練、旼炡站哥。最驕傲的小動作：走路走很快'],['ticket-wawa.jpg','Wa★ Wawa','視覺總監、嘉義服地。最驕傲的小動作：愛著 HTT'],['ticket-lili.jpg','Li✿ Lili','番茄插畫家、PLAVE 一軍、音樂祭女。最驕傲的小動作：享受生活']];
+$('#passes').innerHTML=P.map(p=>`<figure><img src="img/${p[0]}" alt="${p[1]} 的 KOWALI AIRLINE 登機證" loading="lazy"><figcaption><b>${p[1]}</b>${p[2]}</figcaption></figure>`).join('');
+function show(id){
+ const i=W.findIndex(w=>w[0]===id),w=W[i],n=W[(i+1)%W.length],pv=W[(i+W.length-1)%W.length];
+ $('#workbody').innerHTML=`<div class="head"><div><h1>${w[1]}</h1><div class="meta">${w[2]}・KOWALI 2026</div></div><p class="desc">${w[5]}</p></div>
+ <div class="shots">${w[6].map((f,k)=>`<img class="${w[6].length===1||(k===0&&w[6].length%2===1)?'wide':''}" src="img/${f}" alt="${w[1]} ${k+1}" loading="lazy">`).join('')}</div>
+ <div class="next"><a href="#w-${pv[0]}">← ${pv[1]}</a><a href="#work">All work</a><a href="#w-${n[0]}">${n[1]} →</a></div>`;
+}
+const route=()=>{let h=location.hash.slice(1);let page='work';
+ if(h.startsWith('w-')&&W.some(w=>'w-'+w[0]===h)){page='detail';show(h.slice(2))}else if(/^ch-[1-7]$/.test(h)){page='detail';showCh(+h.slice(3))}else if(h==='about')page='about';else if(h&&h!=='work')page='e404';
+ document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id===page));
+ document.querySelectorAll('#nav a').forEach(a=>{const on=(page==='about'?'#about':'#work')===a.getAttribute('href');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(h)scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+addEventListener('load',()=>$('#boot').classList.add('off'));setTimeout(()=>$('#boot').classList.add('off'),4000);
+$('#spin').addEventListener('click',e=>e.currentTarget.classList.toggle('paused'));
+}
+</script>
+</body>
+</html>
