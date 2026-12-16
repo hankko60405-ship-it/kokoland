@@ -78,6 +78,25 @@ section.page{display:none}section.page.on{display:block}
 .sp .i .ch{width:min(80%,480px)}
 .sp .i .spin{margin:0;width:min(60%,340px)}
 @media(max-width:760px){.sp{grid-template-columns:minmax(0,1fr);min-height:0}.sp .t{min-height:62vh}.sp .i{aspect-ratio:4/5}}
+.arc{padding:18px 0 80px}
+.arctop{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:0 16px 14px}
+.arctop h1{font:400 clamp(44px,6vw,88px)/.9 "Instrument Serif",serif;margin:0;letter-spacing:-.02em}
+.lay{display:flex;gap:4px}.lay button{font:500 11px/1 "Noto Sans TC",sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;color:var(--soft);border-radius:999px;cursor:pointer}
+.lay button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.ag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #efefef;border-left:1px solid #efefef}
+.ag .it{position:relative;aspect-ratio:1;border-right:1px solid #efefef;border-bottom:1px solid #efefef}
+.ag .it{overflow:hidden}.ag .it img{position:absolute;inset:var(--p,14%);width:calc(100% - 2*var(--p,14%));height:calc(100% - 2*var(--p,14%));object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ag .it:hover img{transform:scale(1.05) rotate(-1deg)}
+.ag .it figcaption{position:absolute;left:8px;bottom:6px;font-size:10px;letter-spacing:.06em;color:var(--soft);opacity:0;transition:opacity .2s}
+.ag .it:hover figcaption,.ag .it:focus-within figcaption{opacity:1}
+.ag figure{margin:0}
+.ag.scale{grid-auto-flow:dense}.ag.scale .L{grid-column:span 2;grid-row:span 2;--p:10%}.ag.scale .S{--p:26%}
+.ag.float{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(24px,5vw,80px) clamp(16px,4vw,64px);border:0;padding:clamp(24px,5vw,72px) 16px}
+.ag.float .it{border:0;padding:0;aspect-ratio:auto;width:var(--w);transform:translateY(var(--y)) rotate(var(--r));overflow:visible}
+.ag.float .it img{position:static;width:100%;height:auto}
+@media(max-width:900px){.ag{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}.arctop{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.ag .it img{transition:none}}
 .cover{margin:0 auto 36px;text-align:center}
 .book{display:block;width:min(100%,440px);margin:0 auto;box-shadow:0 1px 0 #0000000d,0 18px 40px -18px #0000004d,inset 0 0 0 1px #0000000d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .intro .book img{width:100%;margin:0}
@@ -136,11 +155,16 @@ footer{border-top:1px solid var(--line);padding:18px 16px 28px;display:flex;just
 <header>
  <a href="#work" aria-label="回到作品"><span class="dot"></span></a>
  <a href="#work" class="name">KOWALI</a>
- <nav id="nav"><a href="#work">Book</a><a href="#p-1">Read</a><a href="#about">About</a></nav>
+ <nav id="nav"><a href="#work">Book</a><a href="#p-1">Read</a><a href="#archive">Archive</a><a href="#about">About</a></nav>
 </header>
 
 <main>
 <section class="page" id="work"><div id="split"></div></section>
+
+<section class="page" id="archive"><div class="arc">
+ <div class="arctop"><h1>Archive</h1><div class="lay" role="group" aria-label="版面"><button type="button" data-l="grid" aria-pressed="true">Grid</button><button type="button" data-l="scale" aria-pressed="false">Scale</button><button type="button" data-l="float" aria-pressed="false">Float</button></div></div>
+ <div class="ag grid6" id="ag"></div>
+</div></section>
 
 <section class="page" id="e404"><div class="err"><p class="tw">Error 404：感情 not found<br>青春.exe 已停止運作</p><p>不修正 bug，而是學著跟它共存。</p><a href="#work">← 回到島上</a></div></section>
 
@@ -207,6 +231,20 @@ W.forEach(w=>SP.push(w[0]==='tomatocard'
  ?`<div class="sp"><div class="t"><h2 class="zh">${w[1]}</h2><p class="sub">${w[2]}</p><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i"><button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button></div></div>`
  :`<div class="sp"><div class="t"><h2${/[\u4e00-\u9fff]/.test(w[1])?' class="zh"':''}>${w[1]}</h2><p class="sub">${w[2]}</p><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i${w[4]?' fit':''}"><a href="#w-${w[0]}" aria-label="${w[1]}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></a></div></div>`));
 $('#split').innerHTML=SP.join('');
+const A=[
+ ['cut/logo-kokoland.png','KOKOLAND 標準字','L'],['arc/tom35.webp','番茄','M'],['arc/mini82.webp','小番茄 O','M'],['cut/tomato-front.png','番茄小卡・正面','M'],
+ ['arc/w62.webp','可可海豹','L'],['arc/mini94.webp','小番茄 B','S'],['arc/smash15.webp','壓扁的番茄','M'],['book/cover.jpg','《可可國度》封面','L'],
+ ['arc/mini87.webp','小番茄 3','S'],['arc/w109.webp','島民公仔','L'],['cut/remember-koko.png','Remember KOKO','M'],['arc/tom33.webp','三顆番茄','M'],
+ ['chapters/ch4.jpg','Chapter 4','M'],['arc/mini89.webp','小番茄 m','S'],['ticket-koko.jpg','登機證・Koko','M'],['arc/mini79.webp','小番茄 X','S'],
+ ['arc/w58.webp','可可海豹','M'],['rk-logo-pink.jpg','勿忘可可・粉','S'],['arc/smash29.webp','壓扁的番茄','L'],['arc/mini96.webp','小番茄 Y','S'],
+ ['cut/tomato-back.png','番茄小卡・背面','M'],['arc/w104.webp','島民公仔','M'],['chapters/ch7.jpg','Chapter 7','M'],['arc/mini88.webp','小番茄 3','S'],
+ ['arc/tom31.webp','番茄','M'],['ticket-wawa.jpg','登機證・Wawa','M'],['arc/mini95.webp','小番茄 T','S'],['rk-logo-green.jpg','勿忘可可・綠','S'],
+ ['arc/w107.webp','島民公仔','M'],['arc/mini84.webp','小番茄 00','M'],['chapters/ch1.jpg','Chapter 1','M'],['arc/tom39.webp','番茄','S'],
+ ['ticket-lili.jpg','登機證・Lili','M'],['arc/mini98.webp','一堆小番茄','L'],['rk-logo-blue.jpg','勿忘可可・藍','S'],['arc/mini76.webp','小番茄 ?','S'],
+ ['chapters/ch3.jpg','Chapter 3','M'],['rk-tomato.jpg','勿忘可可・番茄','S']];
+const FW={L:'clamp(220px,30vw,420px)',M:'clamp(150px,19vw,280px)',S:'clamp(90px,11vw,170px)'};
+$('#ag').innerHTML=A.map((a,i)=>`<figure class="it ${a[2]}" style="--w:${FW[a[2]]};--y:${[0,-28,18,-10,30,-18][i%6]}px;--r:${[-3,2,0,4,-2,1][i%6]}deg"><img src="img/${a[0]}" alt="${a[1]}" loading="lazy"><figcaption>${a[1]}</figcaption></figure>`).join('');
+document.querySelectorAll('.lay button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.lay button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ag').className='ag '+(b.dataset.l==='grid'?'grid6':b.dataset.l)}));
 function showCh(n){const i=C.findIndex(c=>c[0]===n),c=C[i],nx=C[(i+1)%7],pv=C[(i+6)%7];
  $('#workbody').innerHTML=`<div class="head"><div><h1>Chapter ${c[0]}</h1><div class="meta">${c[1]}・可可圓舞曲</div></div><p class="desc"><b>${c[2]}</b>　${c[3]}<br><span class="chloc" style="margin:0">拍攝地點：${c[4]}</span></p></div><div class="chwrap">${chCard(c,1)}${HAS.includes(c[0])?'<p class="src">封面取自 <a href="https://www.instagram.com/kowali.666/">@kowali.666</a></p>':'<p class="todo">這一章的封面在 IG 上還沒找到，暫時用色塊</p>'}</div>
  <div class="next"><a href="#ch-${pv[0]}">← Chapter ${pv[0]}</a><a href="#work">Contents</a><a href="#ch-${nx[0]}">Chapter ${nx[0]} →</a></div>`;}
@@ -226,9 +264,9 @@ function showP(n){cur=n;const f=k=>`img/book/p${String(k).padStart(2,'0')}.jpg`;
  if(n<NP){const im=new Image();im.src=f(n+1)}}
 addEventListener('keydown',e=>{if(!$('#reader').classList.contains('on'))return;if(e.key==='ArrowRight'&&cur<NP)location.hash='p-'+(cur+1);if(e.key==='ArrowLeft'&&cur>1)location.hash='p-'+(cur-1)});
 const route=()=>{let h=location.hash.slice(1);let page='work';const pm=h.match(/^p-(\d+)$/);
- if(h.startsWith('w-')&&W.some(w=>'w-'+w[0]===h)){page='detail';show(h.slice(2))}else if(/^ch-[1-7]$/.test(h)){page='detail';showCh(+h.slice(3))}else if(pm&&+pm[1]>=1&&+pm[1]<=NP){page='reader';showP(+pm[1])}else if(h==='about')page='about';else if(h&&h!=='work')page='e404';
+ if(h.startsWith('w-')&&W.some(w=>'w-'+w[0]===h)){page='detail';show(h.slice(2))}else if(/^ch-[1-7]$/.test(h)){page='detail';showCh(+h.slice(3))}else if(pm&&+pm[1]>=1&&+pm[1]<=NP){page='reader';showP(+pm[1])}else if(h==='about')page='about';else if(h==='archive')page='archive';else if(h&&h!=='work')page='e404';
  document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id===page));
- document.querySelectorAll('#nav a').forEach(a=>{const on=(page==='about'?'#about':page==='reader'?'#p-1':'#work')===a.getAttribute('href');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('#nav a').forEach(a=>{const on=(page==='about'?'#about':page==='archive'?'#archive':page==='reader'?'#p-1':'#work')===a.getAttribute('href');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(h&&page!=='reader')scrollTo(0,0);if(page==='reader')scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 addEventListener('load',()=>$('#boot').classList.add('off'));setTimeout(()=>$('#boot').classList.add('off'),4000);
