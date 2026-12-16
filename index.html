@@ -59,6 +59,25 @@ section.page{display:none}section.page.on{display:block}
 .passes figure{margin:0}
 .passes figcaption{font-size:13px;color:#3a3a3a;margin-top:8px}
 .passes figcaption b{font:400 20px "Instrument Serif",serif;margin-right:8px}
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 44px)}
+.sp .t{background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(40px,6vw,80px) clamp(20px,4vw,56px);position:relative}
+.sp h2{font:400 clamp(56px,7.5vw,128px)/.86 "Instrument Serif","Noto Serif TC",serif;letter-spacing:-.02em;margin:0}
+.sp h2.zh{font-family:"Noto Serif TC",serif;font-weight:500;font-size:clamp(44px,5.6vw,96px);line-height:1.02;letter-spacing:0}
+.sp .sub{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd;margin:16px 0 0}
+.sp .d{font-size:13px;line-height:1.5;max-width:30ch;margin:18px auto 0;color:#fff}
+.sp .d+.d{margin-top:8px;color:#bdbdbd}
+.sp .logo{width:min(90%,520px);margin:0 auto}
+.dots{display:flex;gap:4px;justify-content:center;margin-top:22px}
+.dots a,.dots span{width:24px;height:24px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:600 11px/1 system-ui,sans-serif}
+.sp .go{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;border-bottom:1px solid #fff}
+.sp .no{position:absolute;bottom:18px;left:0;right:0;font:500 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#777}
+.sp .i{background:#f1eef3;display:grid;place-items:center;overflow:hidden;position:relative}
+.sp .i>a,.sp .i>img{display:block;width:100%;height:100%}
+.sp .i img{width:100%;height:100%;object-fit:cover}
+.sp .i.fit img{object-fit:contain;padding:clamp(24px,5vw,72px)}
+.sp .i .ch{width:min(80%,480px)}
+.sp .i .spin{margin:0;width:min(60%,340px)}
+@media(max-width:760px){.sp{grid-template-columns:minmax(0,1fr);min-height:0}.sp .t{min-height:62vh}.sp .i{aspect-ratio:4/5}}
 .cover{margin:0 auto 36px;text-align:center}
 .book{display:block;width:min(100%,440px);margin:0 auto;box-shadow:0 1px 0 #0000000d,0 18px 40px -18px #0000004d,inset 0 0 0 1px #0000000d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .intro .book img{width:100%;margin:0}
@@ -121,21 +140,7 @@ footer{border-top:1px solid var(--line);padding:18px 16px 28px;display:flex;just
 </header>
 
 <main>
-<section class="page" id="work">
- <div class="intro">
-  <img src="img/cut/logo-kokoland.png" alt="KOKOLAND">
-  <div class="cover"><a href="#p-1" class="book" aria-label="翻開《可可國度》"><img src="img/book/cover.jpg" alt="《可可國度》書的封面：手繪的可可國度插畫"></a>
-  <a class="open" href="#p-1">翻開這本書 →</a></div>
-  <p>以虛擬國度來供奉，一個信仰、習慣、感恩的心，以及享受生活、吃飽、睡飽，生活不就是這樣嗎？</p>
-  <p>一個不用害怕、每個人都被喜歡的地方。Don't be afraid, KOKO LAND people like you.</p>
- <button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button>
- </div>
- <h2 class="sec">Contents</h2>
- <p class="lead">書的七個章節，就是《可可圓舞曲》的七支舞。</p>
- <div class="grid chg" id="chgrid"></div>
- <h2 class="sec">Objects</h2>
- <div class="grid" id="grid"></div>
-</section>
+<section class="page" id="work"><div id="split"></div></section>
 
 <section class="page" id="e404"><div class="err"><p class="tw">Error 404：感情 not found<br>青春.exe 已停止運作</p><p>不修正 bug，而是學著跟它共存。</p><a href="#work">← 回到島上</a></div></section>
 
@@ -182,7 +187,6 @@ const W=[
  ['waltz','可可圓舞曲','B6 book','waltz-tomato.jpg',0,'要不要看一場音樂會啊？音樂會很容易睡著我不要！（給我站起來跳舞）B6 小書。',['waltz-tomato.jpg','waltz-warning.jpg']],
  ['tomatocard','旋轉番茄','Identity card','cut/tomato-front.png',1,'可可國度的識別小卡。正面是 Koko-Land，背面是 KOKO LAND 和 Instagram QR code：一群清澈的海豹，趕快成為島民吧！',['cut/tomato-front.png','cut/tomato-back.png']]
 ];
-$('#grid').innerHTML=W.map(w=>`<a href="#w-${w[0]}"><div class="sq${w[4]?' fit':''}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></div><div class="cap"><b>${w[1]}</b><small>${w[2]}</small></div></a>`).join('');
 const C=[
  [1,'KOKOLAND KOPIBALA','準備序幕','淡淡舞配民族舞，個人 solo 畫面多。','Koko 社區樓上','#9fd8e6'],
  [2,'KOKOLAND KOSINBALE','國小','跳芭蕾，喊一二三四的老師，配古典鋼琴曲。','河堤、碼頭','#b8dca0'],
@@ -194,7 +198,15 @@ const C=[
 const tw='Welcome to KOKOLAND&lt;3 Welcome to KOKOLAND&lt;3';
 const HAS=[1,2,3,4,6,7];
 const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[5]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[5]} 0%,${c[5]}99 45%,#e9e9e9 100%)"></div></div>`;
-$('#chgrid').innerHTML=C.map(c=>`<a href="#ch-${c[0]}">${chCard(c)}<div class="cap"><b>${c[1]}</b><small>Chapter ${c[0]}</small></div><p class="chloc">${c[2]}・拍攝地點：${c[4]}</p></a>`).join('');
+const NP0=23;
+const SP=[];
+SP.push(`<div class="sp"><div class="t"><img class="logo" src="img/cut/logo-kokoland.png" alt="KOKOLAND"><p class="d">以虛擬國度來供奉，一個信仰、習慣、感恩的心，以及享受生活、吃飽、睡飽，生活不就是這樣嗎？</p><p class="d">一個不用害怕、每個人都被喜歡的地方。</p><div class="dots" aria-label="KOWALI 三位島主"><a href="#about" title="Wawa">W</a><a href="#about" title="Lili">L</a><a href="#about" title="Koko">K</a></div><a class="go" href="#p-1">翻開這本書 →</a><span class="no">BOOK・KOWALI 2026</span></div><div class="i"><a href="#p-1" aria-label="翻開《可可國度》"><img src="img/book/cover.jpg" alt="《可可國度》書的封面：手繪的可可國度插畫"></a></div></div>`);
+SP.push(`<div class="sp"><div class="t"><h2>Read</h2><p class="sub">可可國度・首版</p><p class="d">書的七個章節，就是《可可圓舞曲》的七支舞。</p><a class="go" href="#p-1">一頁一頁翻 →</a><span class="no">${NP0} PAGES</span></div><div class="i"><a href="#p-12" aria-label="翻到第 12 頁"><img src="img/book/p12.jpg" alt="《可可國度》翻書照：Welcome to KOKO LAND 頁" loading="lazy"></a></div></div>`);
+C.forEach(c=>SP.push(`<div class="sp"><div class="t"><h2>Chapter ${c[0]}</h2><p class="sub">${c[1]}</p><p class="d"><b>${c[2]}</b>　${c[3]}</p><p class="d">拍攝地點：${c[4]}</p><a class="go" href="#ch-${c[0]}">看這一章 →</a><span class="no">CHAPTER ${c[0]} / 7</span></div><div class="i${HAS.includes(c[0])?' fit':''}"><a href="#ch-${c[0]}" aria-label="Chapter ${c[0]}">${HAS.includes(c[0])?`<img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy">`:chCard(c)}</a></div></div>`));
+W.forEach(w=>SP.push(w[0]==='tomatocard'
+ ?`<div class="sp"><div class="t"><h2 class="zh">${w[1]}</h2><p class="sub">${w[2]}</p><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i"><button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button></div></div>`
+ :`<div class="sp"><div class="t"><h2${/[\u4e00-\u9fff]/.test(w[1])?' class="zh"':''}>${w[1]}</h2><p class="sub">${w[2]}</p><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i${w[4]?' fit':''}"><a href="#w-${w[0]}" aria-label="${w[1]}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></a></div></div>`));
+$('#split').innerHTML=SP.join('');
 function showCh(n){const i=C.findIndex(c=>c[0]===n),c=C[i],nx=C[(i+1)%7],pv=C[(i+6)%7];
  $('#workbody').innerHTML=`<div class="head"><div><h1>Chapter ${c[0]}</h1><div class="meta">${c[1]}・可可圓舞曲</div></div><p class="desc"><b>${c[2]}</b>　${c[3]}<br><span class="chloc" style="margin:0">拍攝地點：${c[4]}</span></p></div><div class="chwrap">${chCard(c,1)}${HAS.includes(c[0])?'<p class="src">封面取自 <a href="https://www.instagram.com/kowali.666/">@kowali.666</a></p>':'<p class="todo">這一章的封面在 IG 上還沒找到，暫時用色塊</p>'}</div>
  <div class="next"><a href="#ch-${pv[0]}">← Chapter ${pv[0]}</a><a href="#work">Contents</a><a href="#ch-${nx[0]}">Chapter ${nx[0]} →</a></div>`;}
