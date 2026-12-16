@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KOWALI 作品</title>
-<meta name="claude:search" content="A quiet white portfolio website for KOWALI, the three-person team behind KOKO LAND. A tiny top bar, the KOKOLAND logotype and a short statement lead to a slowly spinning tomato identity card and their hand-painted island illustration, used as a map whose seven pins open the seven dance chapters of their book, then a two-column grid of large square images of their posters, zines, figures, logo and boarding passes, each titled with a small category tag. Each work opens its own page, and an About page shows the members' boarding passes.">
+<meta name="claude:search" content="A quiet white website built around KOWALI's book KOKO LAND. The home page shows the KOKOLAND logotype, a short statement, a slowly spinning tomato identity card and the book's hand-painted cover with a button to open it; a reader then flips through 23 photos of the printed book one page at a time with arrows and thumbnails. Below the cover, a contents list shows the book's seven chapters, which are the seven dance chapters of their Kokoland waltz, each with its video cover, mood and filming location, followed by a two-column grid of related objects: the seal sculpture, purple islander figures, zines, posters, logo, tomato card and boarding passes. An About page shows the members' boarding passes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +59,25 @@ section.page{display:none}section.page.on{display:block}
 .passes figure{margin:0}
 .passes figcaption{font-size:13px;color:#3a3a3a;margin-top:8px}
 .passes figcaption b{font:400 20px "Instrument Serif",serif;margin-right:8px}
+.cover{margin:0 auto 36px;text-align:center}
+.book{display:block;width:min(100%,440px);margin:0 auto;box-shadow:0 1px 0 #0000000d,0 18px 40px -18px #0000004d,inset 0 0 0 1px #0000000d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.intro .book img{width:100%;margin:0}
+.book:hover{transform:translateY(-4px) rotate(-.4deg)}
+.open{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid currentColor}
+.lead{margin:-6px 16px 22px;color:var(--soft);font-size:13px}
+.rd{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+.rdtop{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;color:var(--soft);margin-bottom:12px}
+.stage{position:relative;display:grid;place-items:center;background:var(--tile);min-height:60vh}
+.stage img{max-height:min(78vh,1100px);width:auto;max-width:100%}
+.flip{position:absolute;top:0;bottom:0;width:50%;display:flex;align-items:center;padding:0 14px;font-size:22px;color:#111;cursor:pointer}
+.flip.l{left:0}.flip.r{right:0;justify-content:flex-end}
+.flip[aria-disabled=true]{visibility:hidden}
+.flip:hover{background:linear-gradient(90deg,#0000000a,transparent)}.flip.r:hover{background:linear-gradient(270deg,#0000000a,transparent)}
+.thumbs{display:flex;gap:4px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:thin}
+.thumbs a{flex:none;width:52px;opacity:.45;transition:opacity .2s}.thumbs a[aria-current]{opacity:1;outline:1px solid #111;outline-offset:1px}
+.thumbs img{width:52px;height:92px;object-fit:cover}
+.hint{font-size:11px;color:var(--soft);display:flex;align-items:center}
+.chloc{font-size:12px;color:var(--soft);margin:2px 4px 0}
 .map{position:relative;max-width:760px;margin:0 auto}.map img{width:100%}
 .pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .pin i{width:12px;height:12px;border-radius:50%;background:#111;box-shadow:0 0 0 3px #fff;flex:none}
@@ -98,25 +117,34 @@ footer{border-top:1px solid var(--line);padding:18px 16px 28px;display:flex;just
 <header>
  <a href="#work" aria-label="回到作品"><span class="dot"></span></a>
  <a href="#work" class="name">KOWALI</a>
- <nav id="nav"><a href="#work">Work</a><a href="#about">About</a></nav>
+ <nav id="nav"><a href="#work">Book</a><a href="#p-1">Read</a><a href="#about">About</a></nav>
 </header>
 
 <main>
 <section class="page" id="work">
  <div class="intro">
   <img src="img/cut/logo-kokoland.png" alt="KOKOLAND">
+  <div class="cover"><a href="#p-1" class="book" aria-label="翻開《可可國度》"><img src="img/book/cover.jpg" alt="《可可國度》書的封面：手繪的可可國度插畫"></a>
+  <a class="open" href="#p-1">翻開這本書 →</a></div>
   <p>以虛擬國度來供奉，一個信仰、習慣、感恩的心，以及享受生活、吃飽、睡飽，生活不就是這樣嗎？</p>
   <p>一個不用害怕、每個人都被喜歡的地方。Don't be afraid, KOKO LAND people like you.</p>
  <button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button>
  </div>
- <div class="map" id="map"><img class="seal" src="img/cut/seal.png" alt="" aria-hidden="true"><img src="img/kokoland-main.jpg" alt="KOKO LAND 手繪島嶼插畫，點地點可以看作品"></div>
- <p class="maphint">點島上的七個地方，看《可可圓舞曲》的七個篇章</p>
+ <h2 class="sec">Contents</h2>
+ <p class="lead">書的七個章節，就是《可可圓舞曲》的七支舞。</p>
  <div class="grid chg" id="chgrid"></div>
- <h2 class="sec">Work</h2>
+ <h2 class="sec">Objects</h2>
  <div class="grid" id="grid"></div>
 </section>
 
 <section class="page" id="e404"><div class="err"><p class="tw">Error 404：感情 not found<br>青春.exe 已停止運作</p><p>不修正 bug，而是學著跟它共存。</p><a href="#work">← 回到島上</a></div></section>
+
+<section class="page" id="reader"><div class="rd">
+ <div class="rdtop"><span>《可可國度》首版</span><span id="pgno"></span></div>
+ <div class="stage"><a id="rprev" class="flip l" aria-label="上一頁">←</a><img id="rimg" alt=""><a id="rnext" class="flip r" aria-label="下一頁">→</a></div>
+ <div class="thumbs" id="thumbs"></div>
+ <div class="next"><a href="#work">← 封面與目錄</a><span class="hint">鍵盤 ← → 也可以翻頁</span></div>
+</div></section>
 
 <section class="page" id="detail"><div class="work" id="workbody"></div></section>
 
@@ -142,9 +170,10 @@ footer{border-top:1px solid var(--line);padding:18px 16px 28px;display:flex;just
 const $=s=>document.querySelector(s);
 /* id, title, tag, cover, fit cover image?, description, detail images */
 const W=[
- ['kokoland','可可國度','Illustration','kokoland-main.jpg',0,'可可國度的手繪主視覺。太陽、彩虹、番茄屋和海豹島民，一起住在這座不用害怕的小島上。',['kokoland-main.jpg']],
+ ['book','可可國度','Book','studio/s50.jpg',0,'KOWALI 的書《可可國度》。七個章節就是《可可圓舞曲》的七支舞，從準備序幕一路跳到和平結尾。封面是手繪的可可國度。',['studio/s50.jpg','studio/s3.jpg']],
+ ['seal','可可海豹','Sculpture','studio/s70.jpg',0,'白色的可可海豹，頭上冒著一朵棉花雲，身邊圍著一圈小番茄。',['studio/s70.jpg','studio/s7.jpg','studio/s62.jpg','studio/s53.jpg']],
  ['remember','Remember KOKO','Book fair 2026','rk-post.jpg',0,'勿忘可可，2026 草率季限定主題。攤位像一個不斷更新、又不斷失敗的青春模擬世界，不修 bug，而是學著跟它共存。打卡就能帶走每日限量 30 份小卡和 KOKOLAND 島民證書。',['rk-post.jpg','rk-figures.jpg','koko-book3.jpg','koko-book1.jpg']],
- ['figures','Islanders','Object','rk-figures.jpg',0,'紫色的可可島民公仔，一大一小圍成一圈。',['rk-figures.jpg']],
+ ['figures','Islanders','Object','studio/s109.jpg',0,'紫色的可可島民公仔，一大一小圍成一圈。',['studio/s109.jpg','studio/s100.jpg','studio/s103.jpg','studio/s111.jpg']],
  ['cream','愛是 Cream','Zine 02','kk-cream1.jpg',0,'愛是什麼？愛就是 cream 啊！你這個小傻瓜。40 頁 A6 攝影書，收錄各地吃到的奶油甜點。This is a Kokoland Islander\'s Handbook — Enjoy with confidence.',['kk-cream1.jpg','kk-cream-alt.jpg','kk-cream3.jpg','kk-cream6.jpg','kk-cream9.jpg','kk-cream26.jpg','kk-cream38.jpg','kk-cream40.jpg']],
  ['poster','Welcome Poster','Poster','kk-poster1.jpg',0,'這是哪裡？這是 KOKOLAND，給我吞一百顆番茄。攤位 A1 海報。',['kk-poster1.jpg']],
  ['airline','KOWALI Airline','Print','ticket-koko.jpg',1,'三位島主的登機證，從 Taiwan 飛往 KOKO LAND。',['ticket-koko.jpg','ticket-wawa.jpg','ticket-lili.jpg']],
@@ -155,21 +184,20 @@ const W=[
 ];
 $('#grid').innerHTML=W.map(w=>`<a href="#w-${w[0]}"><div class="sq${w[4]?' fit':''}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></div><div class="cap"><b>${w[1]}</b><small>${w[2]}</small></div></a>`).join('');
 const C=[
- [1,'KOKOLAND KOPIBALA','準備序幕','淡淡舞配民族舞，個人 solo 畫面多。',41,25,'#9fd8e6'],
- [2,'KOKOLAND KOSINBALE','國小','跳芭蕾，喊一二三四的老師，配古典鋼琴曲。',19,11,'#b8dca0'],
- [3,'KONIGIROCK','國中叛逆感','重金屬。',62,80,'#f2b37a'],
- [4,'KOWALI KAWAII','人際友好','恰恰舞，舞池風。',52,58,'#b9a6e0'],
- [5,'Unko and Uncle','人際複雜面','奧迪西古典舞 2.0 速度版，配印度歌。',24,78,'#e8c27a'],
- [6,'Dangerous KOKOMAN','格格不入','玩偶裝，有人機械舞、有人死魚舞，配機械歌。',85,40,'#9a9a9a'],
- [7,'Wonder KOKOLAND','和平結尾','群舞，邪教風，以和為貴。',58,44,'#c47ab8']];
-$('#map').insertAdjacentHTML('beforeend',C.map(c=>`<a class="pin" href="#ch-${c[0]}" style="left:${c[4]}%;top:${c[5]}%"><i></i><span>Chapter ${c[0]}・${c[1]}</span></a>`).join(''));
+ [1,'KOKOLAND KOPIBALA','準備序幕','淡淡舞配民族舞，個人 solo 畫面多。','Koko 社區樓上','#9fd8e6'],
+ [2,'KOKOLAND KOSINBALE','國小','跳芭蕾，喊一二三四的老師，配古典鋼琴曲。','河堤、碼頭','#b8dca0'],
+ [3,'KONIGIROCK','國中叛逆感','重金屬。','比較沒人的巷子','#f2b37a'],
+ [4,'KOWALI KAWAII','人際友好','恰恰舞，舞池風。','大草地','#b9a6e0'],
+ [5,'Unko and Uncle','人際複雜面','奧迪西古典舞 2.0 速度版，配印度歌。','白空間','#e8c27a'],
+ [6,'Dangerous KOKOMAN','格格不入','玩偶裝，有人機械舞、有人死魚舞，配機械歌。','教室','#9a9a9a'],
+ [7,'Wonder KOKOLAND','和平結尾','群舞，邪教風，以和為貴。','舊樂園','#c47ab8']];
 const tw='Welcome to KOKOLAND&lt;3 Welcome to KOKOLAND&lt;3';
 const HAS=[1,2,3,4,6,7];
-const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[6]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[6]} 0%,${c[6]}99 45%,#e9e9e9 100%)"></div></div>`;
-$('#chgrid').innerHTML=C.map(c=>`<a href="#ch-${c[0]}">${chCard(c)}<div class="cap"><b>${c[1]}</b><small>Chapter ${c[0]}</small></div></a>`).join('');
+const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[5]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[5]} 0%,${c[5]}99 45%,#e9e9e9 100%)"></div></div>`;
+$('#chgrid').innerHTML=C.map(c=>`<a href="#ch-${c[0]}">${chCard(c)}<div class="cap"><b>${c[1]}</b><small>Chapter ${c[0]}</small></div><p class="chloc">${c[2]}・拍攝地點：${c[4]}</p></a>`).join('');
 function showCh(n){const i=C.findIndex(c=>c[0]===n),c=C[i],nx=C[(i+1)%7],pv=C[(i+6)%7];
- $('#workbody').innerHTML=`<div class="head"><div><h1>Chapter ${c[0]}</h1><div class="meta">${c[1]}・可可圓舞曲</div></div><p class="desc"><b>${c[2]}</b>　${c[3]}</p></div><div class="chwrap">${chCard(c,1)}${HAS.includes(c[0])?'<p class="src">封面取自 <a href="https://www.instagram.com/kowali.666/">@kowali.666</a></p>':'<p class="todo">這一章的封面在 IG 上還沒找到，暫時用色塊</p>'}</div>
- <div class="next"><a href="#ch-${pv[0]}">← Chapter ${pv[0]}</a><a href="#work">Island map</a><a href="#ch-${nx[0]}">Chapter ${nx[0]} →</a></div>`;}
+ $('#workbody').innerHTML=`<div class="head"><div><h1>Chapter ${c[0]}</h1><div class="meta">${c[1]}・可可圓舞曲</div></div><p class="desc"><b>${c[2]}</b>　${c[3]}<br><span class="chloc" style="margin:0">拍攝地點：${c[4]}</span></p></div><div class="chwrap">${chCard(c,1)}${HAS.includes(c[0])?'<p class="src">封面取自 <a href="https://www.instagram.com/kowali.666/">@kowali.666</a></p>':'<p class="todo">這一章的封面在 IG 上還沒找到，暫時用色塊</p>'}</div>
+ <div class="next"><a href="#ch-${pv[0]}">← Chapter ${pv[0]}</a><a href="#work">Contents</a><a href="#ch-${nx[0]}">Chapter ${nx[0]} →</a></div>`;}
 const P=[['ticket-koko.jpg','Ko♥ Koko','平面設計師、全天舉重訓練、旼炡站哥。最驕傲的小動作：走路走很快'],['ticket-wawa.jpg','Wa★ Wawa','視覺總監、嘉義服地。最驕傲的小動作：愛著 HTT'],['ticket-lili.jpg','Li✿ Lili','番茄插畫家、PLAVE 一軍、音樂祭女。最驕傲的小動作：享受生活']];
 $('#passes').innerHTML=P.map(p=>`<figure><img src="img/${p[0]}" alt="${p[1]} 的 KOWALI AIRLINE 登機證" loading="lazy"><figcaption><b>${p[1]}</b>${p[2]}</figcaption></figure>`).join('');
 function show(id){
@@ -178,11 +206,18 @@ function show(id){
  <div class="shots">${w[6].map((f,k)=>`<img class="${w[6].length===1||(k===0&&w[6].length%2===1)?'wide':''}" src="img/${f}" alt="${w[1]} ${k+1}" loading="lazy">`).join('')}</div>
  <div class="next"><a href="#w-${pv[0]}">← ${pv[1]}</a><a href="#work">All work</a><a href="#w-${n[0]}">${n[1]} →</a></div>`;
 }
-const route=()=>{let h=location.hash.slice(1);let page='work';
- if(h.startsWith('w-')&&W.some(w=>'w-'+w[0]===h)){page='detail';show(h.slice(2))}else if(/^ch-[1-7]$/.test(h)){page='detail';showCh(+h.slice(3))}else if(h==='about')page='about';else if(h&&h!=='work')page='e404';
+const NP=23;let cur=1;
+$('#thumbs').innerHTML=Array.from({length:NP},(_,i)=>`<a href="#p-${i+1}" aria-label="第 ${i+1} 頁"><img src="img/book/p${String(i+1).padStart(2,'0')}.jpg" alt="" loading="lazy"></a>`).join('');
+function showP(n){cur=n;const f=k=>`img/book/p${String(k).padStart(2,'0')}.jpg`;$('#rimg').src=f(n);$('#rimg').alt=`《可可國度》首版翻書照，第 ${n} / ${NP} 張`;$('#pgno').textContent=`${n} / ${NP}`;
+ [['#rprev',n-1],['#rnext',n+1]].forEach(([s,k])=>{const a=$(s);if(k<1||k>NP){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}else{a.href='#p-'+k;a.removeAttribute('aria-disabled')}});
+ document.querySelectorAll('#thumbs a').forEach((a,i)=>{if(i+1===n){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
+ if(n<NP){const im=new Image();im.src=f(n+1)}}
+addEventListener('keydown',e=>{if(!$('#reader').classList.contains('on'))return;if(e.key==='ArrowRight'&&cur<NP)location.hash='p-'+(cur+1);if(e.key==='ArrowLeft'&&cur>1)location.hash='p-'+(cur-1)});
+const route=()=>{let h=location.hash.slice(1);let page='work';const pm=h.match(/^p-(\d+)$/);
+ if(h.startsWith('w-')&&W.some(w=>'w-'+w[0]===h)){page='detail';show(h.slice(2))}else if(/^ch-[1-7]$/.test(h)){page='detail';showCh(+h.slice(3))}else if(pm&&+pm[1]>=1&&+pm[1]<=NP){page='reader';showP(+pm[1])}else if(h==='about')page='about';else if(h&&h!=='work')page='e404';
  document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id===page));
- document.querySelectorAll('#nav a').forEach(a=>{const on=(page==='about'?'#about':'#work')===a.getAttribute('href');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- if(h)scrollTo(0,0)};
+ document.querySelectorAll('#nav a').forEach(a=>{const on=(page==='about'?'#about':page==='reader'?'#p-1':'#work')===a.getAttribute('href');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(h&&page!=='reader')scrollTo(0,0);if(page==='reader')scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 addEventListener('load',()=>$('#boot').classList.add('off'));setTimeout(()=>$('#boot').classList.add('off'),4000);
 $('#spin').addEventListener('click',e=>e.currentTarget.classList.toggle('paused'));
