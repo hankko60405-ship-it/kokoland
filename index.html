@@ -230,13 +230,13 @@ const W=[
  ['tomatocard','旋轉番茄','Identity card','cut/tomato-front.png',1,'可可國度的識別小卡。正面是 Koko-Land，背面是 KOKO LAND 和 Instagram QR code：一群清澈的海豹，趕快成為島民吧！',['cut/tomato-front.png','cut/tomato-back.png']]
 ];
 const C=[
- [1,'KOKOLAND KOPIBALA','準備序幕','淡淡舞配民族舞，個人 solo 畫面多。','Koko 社區樓上','#9fd8e6'],
- [2,'KOKOLAND KOSINBALE','國小','跳芭蕾，喊一二三四的老師，配古典鋼琴曲。','河堤、碼頭','#b8dca0'],
- [3,'KONIGIROCK','國中叛逆感','重金屬。','比較沒人的巷子','#f2b37a'],
- [4,'KOWALI KAWAII','人際友好','恰恰舞，舞池風。','大草地','#b9a6e0'],
- [5,'Unko and Uncle','人際複雜面','奧迪西古典舞 2.0 速度版，配印度歌。','白空間','#e8c27a'],
- [6,'Dangerous KOKOMAN','格格不入','玩偶裝，有人機械舞、有人死魚舞，配機械歌。','教室','#9a9a9a'],
- [7,'Wonder KOKOLAND','和平結尾','群舞，邪教風，以和為貴。','舊樂園','#c47ab8']];
+ [1,'KOKOLAND KOPIBALA','準備序幕','序幕從一個人開始。淡淡的民族舞，多是 solo 的畫面，安靜地把可可國度的門打開。','Koko 社區樓上','#9fd8e6'],
+ [2,'KOKOLAND KOSINBALE','國小','回到國小的芭蕾課，老師在旁邊喊「一、二、三、四」，古典鋼琴響著，每個人都努力把腳尖踮好。','河堤、碼頭','#b8dca0'],
+ [3,'KONIGIROCK','國中叛逆感','重金屬一下，國中那股叛逆就藏不住了，乾脆一次甩出來。','比較沒人的巷子','#f2b37a'],
+ [4,'KOWALI KAWAII','人際友好','跳恰恰，把場地變成舞池。找到朋友的那一刻，連節拍都變得很好踩。','大草地','#b9a6e0'],
+ [5,'Unko and Uncle','人際複雜面','奧迪西古典舞 2.0 速度版，配上印度歌。人和人之間開始變複雜，舞步也越轉越快。','白空間','#e8c27a'],
+ [6,'Dangerous KOKOMAN','格格不入','穿上玩偶裝，有人跳機械舞、有人跳死魚舞，配著機械歌。跟大家不一樣，也沒關係。','教室','#9a9a9a'],
+ [7,'Wonder KOKOLAND','和平結尾','所有人一起跳的群舞，帶點邪教感的儀式，以和為貴。在可可國度，不用害怕，每個人都被喜歡。','舊樂園','#c47ab8']];
 const tw='Welcome to KOKOLAND&lt;3 Welcome to KOKOLAND&lt;3';
 const HAS=[1,2,3,4,6,7];
 const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[5]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[5]} 0%,${c[5]}99 45%,#e9e9e9 100%)"></div></div>`;
