@@ -413,7 +413,7 @@ function show(id){
 }
 const NP=23;let cur=1;
 $('#thumbs').innerHTML=Array.from({length:NP},(_,i)=>`<a href="#p-${i+1}" aria-label="第 ${i+1} 頁"><img src="img/book/p${String(i+1).padStart(2,'0')}.jpg" alt="" loading="lazy"></a>`).join('');
-function showP(n){cur=n;const f=k=>`img/book/p${String(k).padStart(2,'0')}.jpg`;$('#rimg').src=f(n);$('#rimg').alt=`《可可國度》首版翻書照，第 ${n} / ${NP} 張`;$('#pgno').textContent=`${n} / ${NP}`;
+function showP(n){cur=n;const f=k=>`img/book/p${String(k).padStart(2,'0')}.jpg`;$('#rimg').src=f(n);$('#rimg').alt=`《可可國度》首版，第 ${n} / ${NP} 頁`;$('#pgno').textContent=`${n} / ${NP}`;
  [['#rprev',n-1],['#rnext',n+1]].forEach(([s,k])=>{const a=$(s);if(k<1||k>NP){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}else{a.href='#p-'+k;a.removeAttribute('aria-disabled')}});
  document.querySelectorAll('#thumbs a').forEach((a,i)=>{if(i+1===n){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
  if(n<NP){const im=new Image();im.src=f(n+1)}}
