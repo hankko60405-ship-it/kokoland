@@ -100,7 +100,7 @@ section.page{display:none}section.page.on{display:block}
 @media(max-width:520px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}.arctop{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.ag .it img{transition:none}}
 .hero0{min-height:calc(100vh - 44px);display:grid;place-items:center;background:#fff}.hero0 .spin{margin:0;width:min(46vw,420px)}
-.goods{position:relative;background:#111;aspect-ratio:16/11;overflow:hidden;touch-action:pan-y}
+.goods{position:relative;background:#111;aspect-ratio:16/14;overflow:hidden;touch-action:pan-y}
 .goods h2{position:absolute;left:clamp(16px,3vw,40px);top:clamp(14px,2.4vw,32px);margin:0;color:#fff;font:400 clamp(44px,6vw,96px)/.9 "Instrument Serif",serif;z-index:0;pointer-events:none}
 .goods .gh{position:absolute;right:16px;bottom:14px;color:#9a9a9a;font:400 16px "Instrument Serif","Noto Serif TC",serif;z-index:0;pointer-events:none}
 .gd{position:absolute;display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 10px 18px #0009);transition:filter .2s}
@@ -124,7 +124,7 @@ section.page{display:none}section.page.on{display:block}
 .gd .flap{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;display:none;filter:brightness(0) invert(.95) drop-shadow(-3px -3px 4px #0006)}
 .gd.stk:hover,.gd.stk.drag{filter:drop-shadow(0 16px 22px #000c)}
 .gd .cl{position:absolute;left:-100%;top:-100%;width:300%;height:300%;pointer-events:none}
-@media(max-width:760px){.goods{aspect-ratio:3/4}}
+@media(max-width:760px){.goods{aspect-ratio:3/4.4}}
 .cover{margin:0 auto 36px;text-align:center}
 .book{display:block;width:min(100%,440px);margin:0 auto;box-shadow:0 1px 0 #0000000d,0 18px 40px -18px #0000004d,inset 0 0 0 1px #0000000d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .intro .book img{width:100%;margin:0}
@@ -230,7 +230,7 @@ header{font-size:17px}.sp .no{font-size:16px;color:#9a9a9a}.sp .sub{font-size:20
 const $=s=>document.querySelector(s);
 /* id, title, tag, cover, fit cover image?, description, detail images */
 const W=[
- ['book','可可國度','Book','studio/s50.jpg',0,'KOWALI 的書《可可國度》　七個章節就是《可可圓舞曲》的七支舞，從準備序幕一路跳到和平結尾　封面是手繪的可可國度<br><br>Kokoland 的島民都一致認為青春無價！像是各種追逐夢想、社交尷尬、追求情感，都是我們在青春不可或缺的養分之一，透過動作駕馭思想，有一種青春被拍出來，又同時在拍我的感覺，如果你的眼睛很敏銳，你就會發現 Koko 其實很悶騷、Lili 就像外硬內軟的可麗露、Wawa 喜愛孤僻但又活潑<br><br>不用看懂因為我們已經看透你了<br><br>編排 KOKO・想法 WAWA、LILI・彩色印刷書',['studio/s50.jpg','studio/s3.jpg']],
+ ['book','可可國度','Book','studio/s50.jpg',0,'KOWALI 的書《可可國度》　七個章節就是《可可圓舞曲》的七支舞，從準備序幕一路跳到和平結尾　封面是手繪的可可國度<br><br>Kokoland 的島民都一致認為青春無價！像是各種追逐夢想、社交尷尬、追求情感，都是我們在青春不可或缺的養分之一，透過動作駕馭思想，有一種青春被拍出來，又同時在拍我的感覺，如果你的眼睛很敏銳，你就會發現 Koko 其實很悶騷、Lili 就像外硬內軟的可麗露、Wawa 喜愛孤僻但又活潑<br><br>不用看懂因為我們已經看透你了<br><br>編排 KOKO・想法 WAWA、LILI・彩色印刷書',['waltz-tomato.jpg','studio/s50.jpg','studio/s3.jpg','waltz-warning.jpg']],
  ['seal','可可海豹','Sculpture','studio/s70.jpg',0,'白色的可可海豹，頭上冒著一朵棉花雲，身邊圍著一圈小番茄',['studio/s70.jpg','studio/s7.jpg','studio/s62.jpg','studio/s53.jpg']],
  ['remember','Remember KOKO','Book fair 2026','rk-post.jpg',0,'勿忘可可，2026 草率季限定主題　攤位像一個不斷更新、又不斷失敗的青春模擬世界，不修 bug，而是學著跟它共存　打卡就能帶走每日限量 30 份小卡和 KOKOLAND 島民證書',['rk-post.jpg','rk-figures.jpg','koko-book3.jpg','koko-book1.jpg','checkin-card.jpg']],
  ['figures','Islanders','Object','studio/s109.jpg',0,'紫色的可可島民公仔，一大一小圍成一圈',['studio/s109.jpg','studio/s100.jpg','studio/s103.jpg','studio/s111.jpg']],
@@ -239,7 +239,7 @@ const W=[
  ['airline','KOWALI Airline','Print','ticket-koko.jpg',1,'三位島主的登機證，從 Taiwan 飛往 KOKO LAND',['ticket-koko.jpg','ticket-wawa.jpg','ticket-lili.jpg']],
  ['logo','勿忘可可','Logo','rk-logo-pink.jpg',0,'Remember KOKO 勿忘可可的標準字與圖騰，多種配色',['rk-logo-green.jpg','rk-logo-pink.jpg','rk-logo-blue.jpg','rk-seal-blue.jpg','rk-tomato.jpg']],
  ['tearoff','Koko is your mom','Poster','koko-book1.jpg',0,'Welcome to KOKO LAND 撕取海報，每一張都附 QR code',['koko-book1.jpg']],
- ['waltz','可可圓舞曲','Dance','waltz-tomato.jpg',0,'要不要看一場音樂會啊？音樂會很容易睡著我不要！（給我站起來跳舞）',['waltz-tomato.jpg','waltz-warning.jpg']],
+ ['waltz','可可圓舞曲','Dance','chapters/ch1.jpg',1,'要不要看一場音樂會啊？音樂會很容易睡著我不要！（給我站起來跳舞）',['chapters/ch1.jpg','chapters/ch2.jpg','chapters/ch3.jpg','chapters/ch4.jpg','chapters/ch6.jpg','chapters/ch7.jpg']],
  ['tomatocard','旋轉番茄','Identity card','cut/tomato-front.png',1,'可可國度的識別小卡　正面是 Koko-Land，背面是 KOKO LAND 和 Instagram QR code：一群清澈的海豹，趕快成為島民吧！',['cut/tomato-front.png','cut/tomato-back.png']]
 ];
 const C=[
@@ -262,11 +262,15 @@ SP.push(`<div class="sp"><div class="t"><img class="logo rk" src="img/cut/rememb
 SP.push(`<div class="sp"><div class="t"><h2>Read</h2><p class="sub">可可國度・首版</p><p class="d">書的七個章節，就是《可可圓舞曲》的七支舞</p><a class="go" href="#p-1">一頁一頁翻 →</a><span class="no">${NP0} PAGES</span></div><div class="i"><a href="#p-12" aria-label="翻到第 12 頁"><img src="img/book/p12.jpg" alt="《可可國度》翻書照：Welcome to KOKO LAND 頁" loading="lazy"></a></div></div>`);
 C.forEach(c=>SP.push(`<div class="sp"><div class="t"><h2 class="chn">Chapter ${c[0]}</h2><img class="chl" src="img/chlogo/ch${c[0]}-w.webp" alt="${c[1]}"><p class="d"><b>${c[2]}</b>　${c[3]}</p><p class="d">拍攝地點：${c[4]}</p><a class="go" href="#ch-${c[0]}">看這一章 →</a><span class="no">CHAPTER ${c[0]} / 7</span></div><div class="i${HAS.includes(c[0])?' fit':''}"><a href="#ch-${c[0]}" aria-label="Chapter ${c[0]}">${HAS.includes(c[0])?`<img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy">`:chCard(c)}</a></div></div>`));
 const G=[
- ['bandana','Remember KOKO 方巾',5,20,21,6],['zine','《可可國度》',33,12,18,-4],
- ['pass-lili','KOWALI AIRLINE 登機證酷卡・Lili',60,9,26,5],['pass-wawa','KOWALI AIRLINE 登機證酷卡・Wawa',58,21,26,-4],['pass-koko','KOWALI AIRLINE 登機證酷卡・Koko',62,33,26,3],
- ['cream1','愛是 Cream 明信片 1',6,60,11,-8],['cream2','愛是 Cream 明信片 2',16,63,11,4],['cream3','愛是 Cream 明信片 3',26,65,11,-3],['cream4','愛是 Cream 明信片 4',36,61,11,9],
- ['st-tomato','番茄造型貼紙',55,58,9,-10],['st-remember','Remember koko 貼紙',66,62,11,6],['st-dog1','狗狗貼紙',85,48,7,8],
- ['st-dog2','狗狗貼紙',50,78,6.5,-6],['st-dog3','狗狗貼紙',84,72,6.5,5],['st-dog4','狗狗貼紙',72,78,6.5,-9]];
+ ['bandana','Remember KOKO 方巾',5,15.7,21,6],['zine','《可可國度》',33,9.4,18,-4],
+ ['pass-lili','KOWALI AIRLINE 登機證酷卡・Lili',60,7.1,26,5],['pass-wawa','KOWALI AIRLINE 登機證酷卡・Wawa',58,16.5,26,-4],['pass-koko','KOWALI AIRLINE 登機證酷卡・Koko',62,25.9,26,3],
+ ['cream1','愛是 Cream 明信片 1',6,47.1,11,-8],['cream2','愛是 Cream 明信片 2',16,49.5,11,4],['cream3','愛是 Cream 明信片 3',26,51.1,11,-3],['cream4','愛是 Cream 明信片 4',36,47.9,11,9],
+ ['st-tomato','番茄造型貼紙',55,45.6,9,-10],['st-remember','Remember koko 貼紙',66,48.7,11,6],['st-dog1','狗狗貼紙',85,37.7,7,8],
+ ['st-dog2','狗狗貼紙',50,61.3,6.5,-6],['st-dog3','狗狗貼紙',84,56.6,6.5,5],['st-dog4','狗狗貼紙',72,61.3,6.5,-9],
+ ['st-note','番茄音符貼紙',90,4,7,8],['st-ilove','I♥KOKO 貼紙',90,18,6.5,-6],
+ ['st-wwkk-o','勿忘可可手寫貼紙',3,75,11,-4],['st-tom-b','KOKO LAND 番茄貼紙・藍',16,80,7,6],['st-isl-c','島民圖騰貼紙',25,74,7,-8],['st-rem-b','Remember koko 貼紙・藍',34,81,7,5],
+ ['st-splat','番茄貼紙',43,74,7,-3],['st-wwkk-g','勿忘可可手寫貼紙・綠',53,83,11,7],['st-isl-t','島民圖騰貼紙・藍綠',66,73,7,4],['st-rem-g','Remember koko 貼紙・綠',75,82,7,-7],
+ ['st-tom-r','KOKO LAND 番茄貼紙・紅',84,85,7,9],['st-rem-p','Remember koko 貼紙・粉',92,74,6.5,-5]];
 SP.push(`<div class="goods" id="goods"><h2>Goods</h2>${G.map((g,i)=>`<div class="gd" tabindex="0" role="img" aria-label="${g[1]}（可以拖著移動，方向鍵也可以）" title="${g[1]}" style="left:${g[2]}%;top:${g[3]}%;width:${g[4]}%;transform:rotate(${g[5]}deg);z-index:${i+1}"><img src="img/goods/${g[0]}.webp" alt="" draggable="false"></div>`).join('')}<span class="gh">每一樣東西都可以拖著移動・《可可國度》點一下會翻頁</span></div>`);
 SP.push(`<section class="plist" aria-label="攤位價目表"><div class="pl-h"><h3>Price list</h3><p>2026 草率季・攤位 LB095 的價目</p></div><div class="pl-c"><div><h4>KOWALI</h4><ul><li><div><b>《可可國度》</b><small>可可圓舞曲・彩色印刷書｜Full-color printed book　編排 KOKO・想法 WAWA、LILI</small></div><span>NT 1500</span></li><li><div><b>《愛是cream》SET 組合包</b><small>彩色印刷書兩本＋線上字母檔＋字母貼紙＋明信片</small></div><span>NT 450</span></li><li><div><b>《愛是cream》</b><small>彩色印刷書兩本＋線上字母檔</small></div><span>NT 350</span></li><li><div><b>《愛是cream》</b><small>字母貼紙｜Alphabet stickers</small></div><span>NT 100</span></li><li><div><b>《愛是cream》</b><small>線上字母檔｜Digital alphabet file</small></div><span>NT 100</span></li><li><div><b>《愛是cream》</b><small>明信片｜Postcard</small></div><span>NT 50</span></li></ul></div><div><h4>Friends</h4><ul><li><div><b>《Let’s mix messy》</b><small>遊戲卡帶造型紙盒・鉛筆手繪小書・可佩戴胸章　by o6w6o六萬六</small></div><span>NT 250</span></li><li><div><b>《Anger Collection》</b><small>彩色印刷書・點點貼紙　by o6w6o六萬六</small></div><span>NT 300</span></li><li><div><b>《木可》</b><small>彩色印刷書　by KOKO是Hank</small></div><span>NT 500</span></li><li><div><b>《Crazy doggy》</b><small>防水半斷貼紙　by 只是一顆番茄的罌粟TOMA</small></div><span>NT 100</span></li><li><div><b>《街頭兄弟》</b><small>防水半斷貼紙　by 只是一顆番茄的罌粟TOMA</small></div><span>NT 100</span></li><li><div><b>《ㄎㄧㄤ貓》</b><small>防水半斷貼紙　by 只是一顆番茄的罌粟TOMA</small></div><span>NT 100</span></li></ul></div></div></section>`);
 SP.push(`<section class="ckin" aria-label="草率季打卡照"><div class="pl-h"><h3>Check-in</h3><p>2026 草率季在攤位打卡的島民們</p></div><div class="ck">${Array.from({length:12},(_,i)=>`<img src="img/checkin/c${String(i+1).padStart(2,"0")}.webp" alt="草率季攤位打卡照 ${i+1}" loading="lazy">`).join("")}</div></section>`);
