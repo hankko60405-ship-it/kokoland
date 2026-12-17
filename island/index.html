@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="把《可可國度 KOKO LAND》水彩封面變成可拖曳旋轉的 3D 漂浮島。"
+    />
+    <meta name="theme-color" content="#ee9cac" />
+    <title>可可國度 KOKO LAND · 3D 漂浮島</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./layers/sky.jpg" as="image" fetchpriority="high" />
+    
+    <style>
+      :root {
+        color-scheme: light;
+        --sky-pink: #ee9cac;
+        --sun-cream: #fff3a2;
+        --paper: #fff8ef;
+        --paper-soft: #fff1e9;
+        --pencil: #57545d;
+        --pencil-soft: #736c76;
+        --tomato: #e95855;
+        --line: rgba(87, 84, 93, 0.28);
+        --edge: clamp(16px, 2.2vw, 34px);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--sky-pink);
+      }
+
+      body {
+        color: var(--pencil);
+        font-family: "Arial Rounded MT Bold", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+
+      button,
+      canvas {
+        font: inherit;
+      }
+
+      ::selection {
+        color: var(--paper);
+        background: var(--tomato);
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 100;
+        top: 10px;
+        left: 10px;
+        padding: 10px 14px;
+        color: var(--pencil);
+        background: var(--paper);
+        border: 2px solid var(--pencil);
+        border-radius: 999px;
+        translate: 0 -160%;
+        transition: translate 180ms ease-out;
+      }
+
+      .skip-link:focus {
+        translate: 0 0;
+      }
+
+      .app,
+      .scene,
+      .stage {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .stage {
+        isolation: isolate;
+        min-height: 100svh;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(255, 167, 187, 0.08), rgba(255, 239, 179, 0.22)),
+          url("./layers/sky.jpg") center / cover no-repeat,
+          var(--sky-pink);
+      }
+
+      .stage::before {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        inset: -4%;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 36%, rgba(255, 249, 177, 0.62) 0 10%, transparent 29%),
+          linear-gradient(180deg, rgba(230, 92, 131, 0.1), transparent 42%, rgba(255, 239, 180, 0.08));
+      }
+
+      .stage::after {
+        content: "";
+        position: absolute;
+        z-index: 7;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.13;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+      }
+
+      canvas {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+        outline: none;
+      }
+
+      canvas:active {
+        cursor: grabbing;
+      }
+
+      canvas:focus-visible {
+        outline: 3px dashed rgba(87, 84, 93, 0.8);
+        outline-offset: -8px;
+      }
+
+      .topbar {
+        position: fixed;
+        z-index: 10;
+        top: max(var(--edge), env(safe-area-inset-top));
+        left: var(--edge);
+        right: var(--edge);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .brand {
+        display: grid;
+        gap: 1px;
+        filter: drop-shadow(0 2px 0 rgba(255, 248, 239, 0.72));
+      }
+
+      .brand__cn,
+      .edition,
+      .hint__label {
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: 0.12em;
+      }
+
+      h1 {
+        display: flex;
+        gap: 0.08em;
+        margin: 0;
+        font-size: clamp(18px, 1.9vw, 26px);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: 0.04em;
+      }
+
+      h1 span {
+        color: var(--tomato);
+      }
+
+      .edition {
+        padding-top: 3px;
+        text-align: right;
+        line-height: 1.45;
+      }
+
+      .edition strong {
+        display: block;
+        color: var(--tomato);
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+
+      .hint,
+      .motion-toggle {
+        position: fixed;
+        z-index: 12;
+        bottom: max(var(--edge), env(safe-area-inset-bottom));
+        color: var(--pencil);
+        border: 1.5px solid var(--line);
+        background: rgba(255, 248, 239, 0.9);
+        box-shadow: 0 5px 0 rgba(118, 82, 91, 0.09);
+        backdrop-filter: blur(4px);
+      }
+
+      .hint {
+        left: var(--edge);
+        max-width: min(360px, calc(100vw - 140px));
+        padding: 10px 15px 11px;
+        border-radius: 17px 22px 18px 13px;
+        pointer-events: none;
+        transition: opacity 420ms ease, translate 420ms ease;
+      }
+
+      .hint.is-quiet {
+        opacity: 0.56;
+        translate: 0 4px;
+      }
+
+      .hint__label {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--tomato);
+      }
+
+      .hint__copy {
+        display: block;
+        font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+
+      .motion-toggle {
+        right: var(--edge);
+        min-width: 102px;
+        min-height: 44px;
+        padding: 9px 14px;
+        border-radius: 20px 14px 18px 22px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: translate 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      @media (hover: hover) {
+        .motion-toggle:hover {
+          translate: 0 -3px;
+          box-shadow: 0 8px 0 rgba(118, 82, 91, 0.11);
+          background: #fffdf8;
+        }
+      }
+
+      .motion-toggle:active {
+        translate: 0 1px;
+        box-shadow: 0 2px 0 rgba(118, 82, 91, 0.09);
+      }
+
+      .motion-toggle:focus-visible {
+        outline: 3px dashed var(--tomato);
+        outline-offset: 3px;
+      }
+
+      .toast {
+        position: fixed;
+        z-index: 13;
+        left: 50%;
+        bottom: max(84px, calc(var(--edge) + 54px));
+        max-width: calc(100vw - 32px);
+        padding: 9px 14px;
+        color: var(--pencil);
+        background: var(--paper);
+        border: 1.5px solid var(--line);
+        border-radius: 12px 17px 14px 18px;
+        box-shadow: 0 5px 0 rgba(118, 82, 91, 0.1);
+        font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        translate: -50% 12px;
+        transition: opacity 220ms ease, translate 350ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        translate: -50% 0;
+      }
+
+      .loader {
+        position: absolute;
+        z-index: 20;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: var(--pencil);
+        background:
+          radial-gradient(circle at 50% 44%, rgba(255, 247, 172, 0.78), transparent 24%),
+          rgba(238, 156, 172, 0.94);
+        transition: opacity 650ms ease, visibility 650ms;
+      }
+
+      .loader[hidden] {
+        display: none;
+      }
+
+      .loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .loader__card {
+        width: min(330px, 82vw);
+        padding: 22px 24px 20px;
+        background: var(--paper);
+        border: 2px solid rgba(87, 84, 93, 0.28);
+        border-radius: 24px 31px 26px 20px;
+        box-shadow: 0 10px 0 rgba(118, 82, 91, 0.1);
+        rotate: -1.2deg;
+      }
+
+      .loader__title {
+        margin: 0 0 14px;
+        font-size: clamp(24px, 7vw, 39px);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -0.065em;
+      }
+
+      .loader__title span {
+        color: var(--tomato);
+      }
+
+      .loader__copy {
+        margin: 0 0 13px;
+        font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .loader__track {
+        height: 7px;
+        overflow: hidden;
+        background: #f2d6d2;
+        border-radius: 999px;
+      }
+
+      .loader__bar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #e95855, #f4ce66, #9c6ab2);
+        border-radius: inherit;
+        transform: scaleX(0.04);
+        transform-origin: left center;
+        transition: transform 180ms ease-out;
+      }
+
+      .fatal-error {
+        position: fixed;
+        z-index: 40;
+        inset: auto 20px 20px;
+        max-width: 520px;
+        margin: auto;
+        padding: 16px 18px;
+        color: var(--pencil);
+        background: var(--paper);
+        border: 2px solid var(--tomato);
+        border-radius: 18px;
+        font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .sr-only {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+      }
+
+      @media (max-width: 680px) {
+        :root {
+          --edge: 16px;
+        }
+
+        .topbar {
+          align-items: flex-start;
+        }
+
+        h1 {
+          max-width: 190px;
+          flex-wrap: wrap;
+          gap: 0;
+          font-size: 18px;
+          line-height: 1;
+        }
+
+
+        .brand__cn,
+        .edition,
+        .hint__label {
+          font-size: 10px;
+        }
+
+        .edition strong {
+          font-size: 16px;
+        }
+
+        .hint {
+          max-width: calc(100vw - 132px);
+          padding: 9px 12px 10px;
+        }
+
+        .hint__copy {
+          font-size: 11px;
+        }
+
+        .motion-toggle {
+          min-width: 94px;
+          padding-inline: 12px;
+          font-size: 11px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+    <script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");</script>
+    <style>.embed .topbar{display:none}.embed .hint{opacity:.85}</style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#island-canvas">跳到 3D 可可國度</a>
+    <div class="app">
+      <header class="topbar" aria-label="作品資訊">
+        <div class="brand">
+          <span class="brand__cn">可可國度</span>
+          <h1>KOKO <span>LAND</span></h1>
+        </div>
+        <div class="edition" aria-label="2026 臺北藝術書展草率季">
+          TAIPEI ART BOOK FAIR
+          <strong>2026</strong>
+        </div>
+      </header>
+
+      <main class="scene" id="main">
+        <section class="stage" id="stage" aria-label="可互動的 3D 漂浮島">
+          <div class="loader" id="loader" role="status" aria-live="polite">
+            <div class="loader__card">
+              <p class="loader__title">KOKO <span>LAND</span></p>
+              <p class="loader__copy" id="loader-copy">正在把水彩封面折成立體島嶼…</p>
+              <div class="loader__track" aria-hidden="true">
+                <span class="loader__bar" id="loader-bar"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hint" id="hint" aria-hidden="true">
+            <span class="hint__label">HOW TO PLAY</span>
+            <span class="hint__copy" id="hint-copy">拖曳看島 · 滾輪縮放 · 點點島民</span>
+          </div>
+
+          <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
+            暫停漂浮
+          </button>
+
+          <div class="toast" id="toast" aria-live="polite"></div>
+          <p class="sr-only" id="canvas-help">
+            這是一座可拖曳旋轉的水彩 3D 漂浮島。使用方向鍵左右旋轉，上下鍵縮放，按空白鍵切換自動漂浮。
+          </p>
+
+          <noscript>
+            <img
+              src="../img/book/cover.jpg"
+              alt="可可國度封面：粉紅天空、海豹太陽、彩虹瀑布、湖與島民。"
+              style="width: 100%; height: 100%; object-fit: contain"
+            />
+          </noscript>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

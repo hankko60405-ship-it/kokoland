@@ -1,0 +1,574 @@
+{
+ "cover": "cover.jpg",
+ "cover_size": [
+  1200,
+  1679
+ ],
+ "note": "box_in_cover = 該圖層在封面原圖中的像素位置 [x0,y0,x1,y1]；foot_y 越大越靠前景",
+ "base": {
+  "sky": "layers/sky.jpg (封面 y 0-780，已移除角色並補底)",
+  "ground": "layers/ground.jpg (封面 y 700-1679，已移除角色並補底，可當島嶼地面貼圖)",
+  "sun": "layers/sun.webp (海豹太陽臉，中心在封面 560,395)"
+ },
+ "items": [
+  {
+   "id": "cupidL",
+   "file": "layers/cupidL.webp",
+   "name": "天使海豹(左,飛)",
+   "kind": "flying",
+   "box_in_cover": [
+    146,
+    106,
+    359,
+    304
+   ],
+   "foot_y": 304
+  },
+  {
+   "id": "cupidR",
+   "file": "layers/cupidR.webp",
+   "name": "天使海豹(右,飛)",
+   "kind": "flying",
+   "box_in_cover": [
+    806,
+    91,
+    1014,
+    294
+   ],
+   "foot_y": 294
+  },
+  {
+   "id": "birdA",
+   "file": "layers/birdA.webp",
+   "name": "小鳥海豹(飛)",
+   "kind": "flying",
+   "box_in_cover": [
+    266,
+    36,
+    379,
+    126
+   ],
+   "foot_y": 126
+  },
+  {
+   "id": "birdB",
+   "file": "layers/birdB.webp",
+   "name": "小鳥海豹(飛)",
+   "kind": "flying",
+   "box_in_cover": [
+    106,
+    264,
+    226,
+    386
+   ],
+   "foot_y": 386
+  },
+  {
+   "id": "birdC",
+   "file": "layers/birdC.webp",
+   "name": "小鳥海豹(飛)",
+   "kind": "flying",
+   "box_in_cover": [
+    738,
+    38,
+    846,
+    132
+   ],
+   "foot_y": 132
+  },
+  {
+   "id": "birdD",
+   "file": "layers/birdD.webp",
+   "name": "小鳥海豹(飛)",
+   "kind": "flying",
+   "box_in_cover": [
+    941,
+    291,
+    1064,
+    416
+   ],
+   "foot_y": 416
+  },
+  {
+   "id": "crown",
+   "file": "layers/crown.webp",
+   "name": "戴皇冠的海豹國王(坐在山頂)",
+   "kind": "ground",
+   "box_in_cover": [
+    391,
+    501,
+    562,
+    659
+   ],
+   "foot_y": 659
+  },
+  {
+   "id": "palmL",
+   "file": "layers/palmL.webp",
+   "name": "大椰子樹",
+   "kind": "ground",
+   "box_in_cover": [
+    51,
+    571,
+    329,
+    1089
+   ],
+   "foot_y": 1089
+  },
+  {
+   "id": "palmS",
+   "file": "layers/palmS.webp",
+   "name": "小椰子樹",
+   "kind": "ground",
+   "box_in_cover": [
+    1,
+    821,
+    159,
+    1059
+   ],
+   "foot_y": 1059
+  },
+  {
+   "id": "palmR",
+   "file": "layers/palmR.webp",
+   "name": "右側椰子樹",
+   "kind": "ground",
+   "box_in_cover": [
+    1046,
+    611,
+    1200,
+    874
+   ],
+   "foot_y": 874
+  },
+  {
+   "id": "rainbow",
+   "file": "layers/rainbow.webp",
+   "name": "彩虹瀑布(從山流進湖)",
+   "kind": "ground",
+   "box_in_cover": [
+    541,
+    561,
+    864,
+    1349
+   ],
+   "foot_y": 1349
+  },
+  {
+   "id": "boat",
+   "file": "layers/boat.webp",
+   "name": "小船上的兩隻海豹",
+   "kind": "water",
+   "box_in_cover": [
+    351,
+    746,
+    519,
+    869
+   ],
+   "foot_y": 869
+  },
+  {
+   "id": "fisher",
+   "file": "layers/fisher.webp",
+   "name": "釣魚海豹+水桶",
+   "kind": "ground",
+   "box_in_cover": [
+    421,
+    661,
+    564,
+    874
+   ],
+   "foot_y": 874
+  },
+  {
+   "id": "hammock",
+   "file": "layers/hammock.webp",
+   "name": "吊床海豹",
+   "kind": "ground",
+   "box_in_cover": [
+    911,
+    591,
+    1119,
+    739
+   ],
+   "foot_y": 739
+  },
+  {
+   "id": "couple",
+   "file": "layers/couple.webp",
+   "name": "戴蝴蝶結的情侶海豹(在水裡)",
+   "kind": "water",
+   "box_in_cover": [
+    831,
+    721,
+    1004,
+    846
+   ],
+   "foot_y": 846
+  },
+  {
+   "id": "ring",
+   "file": "layers/ring.webp",
+   "name": "游泳圈海豹",
+   "kind": "water",
+   "box_in_cover": [
+    834,
+    834,
+    992,
+    949
+   ],
+   "foot_y": 949
+  },
+  {
+   "id": "sunbath",
+   "file": "layers/sunbath.webp",
+   "name": "躺毛巾曬太陽的海豹",
+   "kind": "ground",
+   "box_in_cover": [
+    186,
+    821,
+    382,
+    954
+   ],
+   "foot_y": 954
+  },
+  {
+   "id": "chest",
+   "file": "layers/chest.webp",
+   "name": "寶箱和海豹",
+   "kind": "ground",
+   "box_in_cover": [
+    1016,
+    801,
+    1200,
+    999
+   ],
+   "foot_y": 999
+  },
+  {
+   "id": "swim1",
+   "file": "layers/swim1.webp",
+   "name": "游泳海豹",
+   "kind": "water",
+   "box_in_cover": [
+    446,
+    958,
+    542,
+    1036
+   ],
+   "foot_y": 1036
+  },
+  {
+   "id": "swim2",
+   "file": "layers/swim2.webp",
+   "name": "游泳海豹",
+   "kind": "water",
+   "box_in_cover": [
+    568,
+    986,
+    706,
+    1082
+   ],
+   "foot_y": 1082
+  },
+  {
+   "id": "swim3",
+   "file": "layers/swim3.webp",
+   "name": "游泳海豹",
+   "kind": "water",
+   "box_in_cover": [
+    524,
+    1041,
+    659,
+    1136
+   ],
+   "foot_y": 1136
+  },
+  {
+   "id": "swim4",
+   "file": "layers/swim4.webp",
+   "name": "游泳海豹(小)",
+   "kind": "water",
+   "box_in_cover": [
+    619,
+    834,
+    696,
+    899
+   ],
+   "foot_y": 899
+  },
+  {
+   "id": "tomhouse",
+   "file": "layers/tomhouse.webp",
+   "name": "番茄屋(窗內有海豹)",
+   "kind": "ground",
+   "box_in_cover": [
+    1,
+    1031,
+    569,
+    1529
+   ],
+   "foot_y": 1529
+  },
+  {
+   "id": "drink",
+   "file": "layers/drink.webp",
+   "name": "拿飲料的海豹",
+   "kind": "ground",
+   "box_in_cover": [
+    531,
+    1176,
+    656,
+    1314
+   ],
+   "foot_y": 1314
+  },
+  {
+   "id": "black",
+   "file": "layers/black.webp",
+   "name": "大黑海豹(前景)",
+   "kind": "ground",
+   "box_in_cover": [
+    631,
+    1271,
+    949,
+    1479
+   ],
+   "foot_y": 1479
+  },
+  {
+   "id": "grey",
+   "file": "layers/grey.webp",
+   "name": "灰海豹(前景)",
+   "kind": "ground",
+   "box_in_cover": [
+    941,
+    1241,
+    1200,
+    1399
+   ],
+   "foot_y": 1399
+  },
+  {
+   "id": "lilyC",
+   "file": "layers/lilyC.webp",
+   "name": "海芋",
+   "kind": "ground",
+   "box_in_cover": [
+    731,
+    1061,
+    1009,
+    1379
+   ],
+   "foot_y": 1379
+  },
+  {
+   "id": "lilyR",
+   "file": "layers/lilyR.webp",
+   "name": "海芋",
+   "kind": "ground",
+   "box_in_cover": [
+    1021,
+    981,
+    1200,
+    1219
+   ],
+   "foot_y": 1219
+  },
+  {
+   "id": "lilyFL",
+   "file": "layers/lilyFL.webp",
+   "name": "海芋(前景)",
+   "kind": "ground",
+   "box_in_cover": [
+    511,
+    1291,
+    819,
+    1579
+   ],
+   "foot_y": 1579
+  },
+  {
+   "id": "lilyFR",
+   "file": "layers/lilyFR.webp",
+   "name": "海芋(前景)",
+   "kind": "ground",
+   "box_in_cover": [
+    911,
+    1281,
+    1189,
+    1589
+   ],
+   "foot_y": 1589
+  },
+  {
+   "id": "lilyL",
+   "file": "layers/lilyL.webp",
+   "name": "海芋",
+   "kind": "ground",
+   "box_in_cover": [
+    0,
+    1301,
+    179,
+    1479
+   ],
+   "foot_y": 1479
+  },
+  {
+   "id": "flowerL",
+   "file": "layers/flowerL.webp",
+   "name": "粉紅花",
+   "kind": "ground",
+   "box_in_cover": [
+    1,
+    1481,
+    289,
+    1679
+   ],
+   "foot_y": 1679
+  },
+  {
+   "id": "flowerC",
+   "file": "layers/flowerC.webp",
+   "name": "粉紅花",
+   "kind": "ground",
+   "box_in_cover": [
+    491,
+    1511,
+    669,
+    1679
+   ],
+   "foot_y": 1679
+  },
+  {
+   "id": "flowerR",
+   "file": "layers/flowerR.webp",
+   "name": "粉紅花",
+   "kind": "ground",
+   "box_in_cover": [
+    781,
+    1441,
+    979,
+    1619
+   ],
+   "foot_y": 1619
+  },
+  {
+   "id": "t1",
+   "file": "layers/t1.webp",
+   "name": "飛舞的小番茄",
+   "kind": "flying",
+   "box_in_cover": [
+    454,
+    44,
+    536,
+    130
+   ],
+   "foot_y": 130
+  },
+  {
+   "id": "t2",
+   "file": "layers/t2.webp",
+   "name": "飛舞的小番茄",
+   "kind": "flying",
+   "box_in_cover": [
+    674,
+    0,
+    756,
+    80
+   ],
+   "foot_y": 80
+  },
+  {
+   "id": "t3",
+   "file": "layers/t3.webp",
+   "name": "飛舞的小番茄",
+   "kind": "flying",
+   "box_in_cover": [
+    34,
+    288,
+    110,
+    366
+   ],
+   "foot_y": 366
+  },
+  {
+   "id": "t4",
+   "file": "layers/t4.webp",
+   "name": "飛舞的小番茄",
+   "kind": "flying",
+   "box_in_cover": [
+    1089,
+    234,
+    1166,
+    311
+   ],
+   "foot_y": 311
+  },
+  {
+   "id": "t5",
+   "file": "layers/t5.webp",
+   "name": "飛舞的小番茄",
+   "kind": "flying",
+   "box_in_cover": [
+    1059,
+    429,
+    1141,
+    511
+   ],
+   "foot_y": 511
+  },
+  {
+   "id": "t6",
+   "file": "layers/t6.webp",
+   "name": "飛舞的小番茄",
+   "kind": "flying",
+   "box_in_cover": [
+    218,
+    451,
+    316,
+    589
+   ],
+   "foot_y": 589
+  },
+  {
+   "id": "t7",
+   "file": "layers/t7.webp",
+   "name": "飛舞的小番茄",
+   "kind": "flying",
+   "box_in_cover": [
+    928,
+    503,
+    1016,
+    586
+   ],
+   "foot_y": 586
+  },
+  {
+   "id": "t8",
+   "file": "layers/t8.webp",
+   "name": "飛舞的小番茄",
+   "kind": "flying",
+   "box_in_cover": [
+    298,
+    588,
+    381,
+    671
+   ],
+   "foot_y": 671
+  },
+  {
+   "id": "t9",
+   "file": "layers/t9.webp",
+   "name": "飛舞的小番茄",
+   "kind": "flying",
+   "box_in_cover": [
+    749,
+    598,
+    829,
+    676
+   ],
+   "foot_y": 676
+  }
+ ]
+}
