@@ -22,6 +22,16 @@ header nav{justify-self:end;display:flex;gap:22px}
 header nav a{min-height:44px;display:flex;align-items:center;color:var(--soft)}
 header nav a[aria-current]{color:var(--ink)}
 section.page{display:none}section.page.on{display:block}
+/* 3D 可可國度島＋跟著捲動畫出來的彩虹 */
+#work{position:relative}
+.isl{position:relative;height:min(92vh,860px);background:#f4b9c4;overflow:hidden}
+.isl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.isl-go{position:absolute;right:16px;bottom:16px;z-index:2;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:#fff8ef;color:#111;font-size:13px;box-shadow:0 2px 0 #0002}
+.isl-go:hover{background:#fff}
+.rb{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:6;overflow:visible}
+.rb path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.rb path{stroke-dashoffset:0!important}}
+
 .intro{max-width:880px;margin:0 auto;padding:clamp(28px,5vw,56px) 16px clamp(28px,4vw,48px);text-align:center}
 .intro img{width:min(78%,520px);margin:0 auto 28px}
 .intro p{font-size:clamp(15px,1.5vw,18px);line-height:1.5;margin:0 auto;color:#3a3a3a;max-width:60ch}
@@ -269,6 +279,7 @@ const reel=n=>`<div class="reel"><iframe src="https://www.instagram.com/reel/${R
 const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[5]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[5]} 0%,${c[5]}99 45%,#e9e9e9 100%)"></div></div>`;
 const NP0=23;
 const SP=[];
+const ISL=`<section class="isl" id="isl" aria-label="3D 可可國度島"><iframe src="island/?embed" title="可可國度 3D 立體島，可以拖曳旋轉" loading="lazy"></iframe><a class="isl-go" href="island/">打開 3D 可可國度 →</a></section>`;
 SP.push(`<div class="hero0"><button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button></div>`);
 SP.push(`<div class="sp"><div class="t"><img class="logo rk" src="img/cut/remember-koko.png" alt="Remember KOKO 勿忘可可"><p class="d">以虛擬國度來供奉，一個信仰、習慣、感恩的心，以及享受生活、吃飽、睡飽，生活不就是這樣嗎？</p><p class="d">一個不用害怕、每個人都被喜歡的地方</p><div class="dots" aria-label="KOWALI 三位島主"><a href="#about" title="Wawa">W</a><a href="#about" title="Lili">L</a><a href="#about" title="Koko">K</a></div><a class="go" href="#p-1">翻開這本書 →</a><span class="no">BOOK・KOWALI 2026</span></div><div class="i"><a href="#p-1" aria-label="翻開《可可國度》"><img src="img/book/cover.jpg" alt="《可可國度》書的封面：手繪的可可國度插畫"></a></div></div>`);
 SP.push(`<div class="sp"><div class="t"><h2>Read</h2><p class="sub">可可國度・首版</p><p class="d">書的七個章節，就是《可可圓舞曲》的七支舞</p><a class="go" href="#p-1">一頁一頁翻 →</a><span class="no">${NP0} PAGES</span></div><div class="i"><a href="#p-12" aria-label="翻到第 12 頁"><img src="img/book/p12.jpg" alt="《可可國度》翻書照：Welcome to KOKO LAND 頁" loading="lazy"></a></div></div>`);
@@ -287,6 +298,7 @@ SP.push(`<div class="goods" id="goods"><h2>Goods</h2>${G.map((g,i)=>`<div class=
 SP.push(`<section class="plist" aria-label="攤位價目表"><div class="pl-h"><h3>Price list</h3></div><div class="pl-c"><div><h4>KOWALI</h4><ul><li><div><b>《可可國度》</b><small>可可圓舞曲・彩色印刷書｜Full-color printed book　編排 KOKO・想法 WAWA、LILI</small></div><span>NT 1500</span></li><li><div><b>《愛是cream》SET 組合包</b><small>彩色印刷書兩本＋線上字母檔＋字母貼紙＋明信片</small></div><span>NT 450</span></li><li><div><b>《愛是cream》</b><small>彩色印刷書兩本＋線上字母檔</small></div><span>NT 350</span></li><li><div><b>《愛是cream》</b><small>字母貼紙｜Alphabet stickers</small></div><span>NT 100</span></li><li><div><b>《愛是cream》</b><small>線上字母檔｜Digital alphabet file</small></div><span>NT 100</span></li><li><div><b>《愛是cream》</b><small>明信片｜Postcard</small></div><span>NT 50</span></li></ul></div><div><h4>Friends</h4><ul><li><div><b>《Let’s mix messy》</b><small>遊戲卡帶造型紙盒・鉛筆手繪小書・可佩戴胸章　by o6w6o六萬六</small></div><span>NT 250</span></li><li><div><b>《Anger Collection》</b><small>彩色印刷書・點點貼紙　by o6w6o六萬六</small></div><span>NT 300</span></li><li><div><b>《木可》</b><small>彩色印刷書　by KOKO是Hank</small></div><span>NT 500</span></li><li><div><b>《Crazy doggy》</b><small>防水半斷貼紙　by 只是一顆番茄的罌粟TOMA</small></div><span>NT 100</span></li><li><div><b>《街頭兄弟》</b><small>防水半斷貼紙　by 只是一顆番茄的罌粟TOMA</small></div><span>NT 100</span></li><li><div><b>《ㄎㄧㄤ貓》</b><small>防水半斷貼紙　by 只是一顆番茄的罌粟TOMA</small></div><span>NT 100</span></li></ul></div></div></section>`);
 SP.push(`<section class="ckin" aria-label="草率季打卡照"><div class="pl-h"><h3>Check-in</h3></div><div class="ck">${Array.from({length:14},(_,i)=>`<img src="img/checkin/k${String(i+1).padStart(2,"0")}.webp" alt="草率季打卡卡片 ${i+1}">`).join("")}</div></section>`);
 W.filter(w=>!['tomatocard','logo'].includes(w[0])).forEach(w=>SP.push(`<div class="sp"><div class="t">${w[0]==='waltz'?wz('u'):''}<h2${/[\u4e00-\u9fff]/.test(w[1])?' class="zh"':''}>${w[1]}</h2><p class="d">${w[5].split("<br>")[0]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i${w[4]?' fit':''}"><a href="#w-${w[0]}" aria-label="${w[1]}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></a></div></div>`));
+SP.splice(1,0,ISL);
 $('#split').innerHTML=SP.join('');
 document.querySelectorAll('.sp .wz').forEach(el=>{const box=el.parentElement;
  el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();el.setPointerCapture(e.pointerId);el.classList.add('hold');
@@ -405,6 +417,28 @@ const route=()=>{let h=location.hash.slice(1);let page='work';const pm=h.match(/
  document.querySelectorAll('#nav a').forEach(a=>{const on=(page==='about'?'#about':page==='archive'?'#archive':page==='reader'?'#p-1':'#work')===a.getAttribute('href');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(h&&page!=='reader')scrollTo(0,0);if(page==='reader')scrollTo(0,0)};
 addEventListener('hashchange',route);route();
+/* 彩虹：從島上的湖流出來，跟著捲動一路畫到頁尾 */
+{const work=$('#work'),NS='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','rb');svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<defs><filter id="rbw" x="-5%" y="-1%" width="110%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs><g filter="url(#rbw)" opacity=".92"></g>';
+ work.appendChild(svg);const g=svg.querySelector('g');
+ const BANDS=[['#e25f84',-1],['#f2cf64',0],['#9b70b5',1]];let paths=[],len=0,top0=0,H=0;
+ const build=()=>{const isl=$('#isl');if(!isl||!work.classList.contains('on'))return;
+  const W=work.clientWidth;H=work.scrollHeight;svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const sx=W*.53,sy=isl.offsetTop+isl.offsetHeight*.5;top0=sy;
+  const pts=[[sx,sy],[W*.6,isl.offsetTop+isl.offsetHeight+40]];let y=pts[1][1],k=0;
+  while(y<H-160){y=Math.min(H-120,y+Math.max(520,innerHeight*.8));pts.push([W*(k%2?.88:.12)+(k%3-1)*W*.03,y]);k++}
+  const w=Math.max(7,Math.min(14,W/90));
+  const d=off=>{let s=`M${pts[0][0]+off},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],m=(e-b)*.55;s+=` C${a+off},${b+m} ${c+off},${e-m} ${c+off},${e}`}return s};
+  g.innerHTML=BANDS.map(([c,o])=>`<path d="${d(o*w)}" stroke="${c}" stroke-width="${w+1}"/>`).join('');
+  paths=[...g.querySelectorAll('path')];len=paths[0].getTotalLength();paths.forEach(p=>{p.style.strokeDasharray=len;p.style.strokeDashoffset=len});draw()};
+ const draw=()=>{if(!len)return;const r=work.getBoundingClientRect(),reach=-r.top+innerHeight*.75-top0;
+  const f=Math.max(0,Math.min(1,reach/(H-top0)));paths.forEach(p=>p.style.strokeDashoffset=len*(1-f))};
+ addEventListener('scroll',draw,{passive:true});
+ let t;const rebuild=()=>{clearTimeout(t);t=setTimeout(build,150)};
+ addEventListener('resize',rebuild);addEventListener('load',rebuild);addEventListener('hashchange',rebuild);
+ new ResizeObserver(rebuild).observe($('#split'));rebuild()}
+
 addEventListener('load',()=>$('#boot').classList.add('off'));setTimeout(()=>$('#boot').classList.add('off'),4000);
 $('#spin').addEventListener('click',e=>e.currentTarget.classList.toggle('paused'));
 }
