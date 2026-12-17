@@ -247,7 +247,7 @@ const G=[
  ['st-tomato','番茄造型貼紙',55,58,9,-10],['st-remember','Remember koko 貼紙',66,62,11,6],['st-dog1','狗狗貼紙',85,48,7,8],
  ['st-dog2','狗狗貼紙',50,78,6.5,-6],['st-dog3','狗狗貼紙',84,72,6.5,5],['st-dog4','狗狗貼紙',72,78,6.5,-9]];
 SP.push(`<div class="goods" id="goods"><h2>Goods</h2>${G.map((g,i)=>`<div class="gd" tabindex="0" role="img" aria-label="${g[1]}（可以拖著移動，方向鍵也可以）" title="${g[1]}" style="left:${g[2]}%;top:${g[3]}%;width:${g[4]}%;transform:rotate(${g[5]}deg);z-index:${i+1}"><img src="img/goods/${g[0]}.webp" alt="" draggable="false"></div>`).join('')}<span class="gh">每一樣東西都可以拖著移動</span></div>`);
-W.filter(w=>w[0]!=='tomatocard').forEach(w=>SP.push(`<div class="sp"><div class="t"><h2${/[\u4e00-\u9fff]/.test(w[1])?' class="zh"':''}>${w[1]}</h2><p class="sub">${w[2]}</p><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i${w[4]?' fit':''}"><a href="#w-${w[0]}" aria-label="${w[1]}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></a></div></div>`));
+W.filter(w=>w[0]!=='tomatocard').forEach(w=>SP.push(`<div class="sp"><div class="t"><h2${/[\u4e00-\u9fff]/.test(w[1])?' class="zh"':''}>${w[1]}</h2><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i${w[4]?' fit':''}"><a href="#w-${w[0]}" aria-label="${w[1]}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></a></div></div>`));
 $('#split').innerHTML=SP.join('');
 {let zt=100;const box=$('#goods');
 box.querySelectorAll('.gd').forEach(el=>{
