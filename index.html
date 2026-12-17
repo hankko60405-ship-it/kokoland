@@ -289,7 +289,7 @@ const SP=[];
 const ISL=`<section class="isl" id="isl" aria-label="3D 可可國度島"><iframe src="island/?embed" title="可可國度 3D 立體島，可以拖曳旋轉" loading="lazy"></iframe><a class="isl-go" href="island/">打開 3D 可可國度 →</a></section>`;
 SP.push(`<div class="hero0"><button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button></div>`);
 SP.push(`<div class="sp"><div class="t"><img class="logo rk" src="img/cut/remember-koko.png" alt="Remember KOKO 勿忘可可"><p class="d">以虛擬國度來供奉，一個信仰、習慣、感恩的心，以及享受生活、吃飽、睡飽，生活不就是這樣嗎？</p><p class="d">一個不用害怕、每個人都被喜歡的地方</p><div class="dots" aria-label="KOWALI 三位島主"><a href="#about" title="Wawa">W</a><a href="#about" title="Lili">L</a><a href="#about" title="Koko">K</a></div><a class="go" href="#p-1">翻開這本書 →</a><span class="no">BOOK・KOWALI 2026</span></div><div class="i"><a href="#p-1" aria-label="翻開《可可國度》"><img src="img/book/cover.jpg" alt="《可可國度》書的封面：手繪的可可國度插畫"></a></div></div>`);
-SP.push(`<div class="sp"><div class="t"><h2>Read</h2><p class="sub">可可國度・首版</p><p class="d">書的七個章節，就是《可可圓舞曲》的七支舞</p><a class="go" href="#p-1">一頁一頁翻 →</a><span class="no">${NP0} PAGES</span></div><div class="i"><a href="#p-12" aria-label="翻到第 12 頁"><img src="img/book/p12.jpg?v=3" alt="《可可國度》翻書照：Welcome to KOKO LAND 頁" loading="lazy"></a></div></div>`);
+SP.push(`<div class="sp"><div class="t"><h2>Read</h2><p class="sub">可可國度・首版</p><p class="d">書的七個章節，就是《可可圓舞曲》的七支舞</p><a class="go" href="#p-1">一頁一頁翻 →</a><span class="no">${NP0} PAGES</span></div><div class="i"><a href="#p-12" aria-label="翻到第 12 頁"><img src="img/book/p12.jpg?v=4" alt="《可可國度》翻書照：Welcome to KOKO LAND 頁" loading="lazy"></a></div></div>`);
 C.forEach(c=>SP.push(`<div class="sp"><div class="t">${wz(c[0])}<h2 class="chn">Chapter ${c[0]}</h2><img class="chl" src="img/chlogo/ch${c[0]}-w.webp" alt="${c[1]}"><p class="d"><b>${c[2]}</b>　${c[3]}</p><p class="d">拍攝地點：${c[4]}</p><a class="go" href="#ch-${c[0]}">看這一章 →</a><span class="no">CHAPTER ${c[0]} / 7</span></div><div class="i${HAS.includes(c[0])?' fit':''}"><a href="#ch-${c[0]}" aria-label="Chapter ${c[0]}">${HAS.includes(c[0])?`<img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy">`:chCard(c)}</a></div></div>`));
 const G=[
  ['bandana','Remember KOKO 方巾',5,15.7,21,6],['zine','《可可國度》',33,9.4,18,-4],
@@ -412,8 +412,8 @@ function show(id){
  <div class="next"><a href="#w-${pv[0]}">← ${pv[1]}</a><a href="#work">All work</a><a href="#w-${n[0]}">${n[1]} →</a></div>`;
 }
 const NP=23;let cur=1;
-$('#thumbs').innerHTML=Array.from({length:NP},(_,i)=>`<a href="#p-${i+1}" aria-label="第 ${i+1} 頁"><img src="img/book/p${String(i+1).padStart(2,'0')}.jpg?v=3" alt="" loading="lazy"></a>`).join('');
-function showP(n){cur=n;const f=k=>`img/book/p${String(k).padStart(2,'0')}.jpg?v=3`;$('#rimg').src=f(n);$('#rimg').alt=`《可可國度》首版，第 ${n} / ${NP} 頁`;$('#pgno').textContent=`${n} / ${NP}`;
+$('#thumbs').innerHTML=Array.from({length:NP},(_,i)=>`<a href="#p-${i+1}" aria-label="第 ${i+1} 頁"><img src="img/book/p${String(i+1).padStart(2,'0')}.jpg?v=4" alt="" loading="lazy"></a>`).join('');
+function showP(n){cur=n;const f=k=>`img/book/p${String(k).padStart(2,'0')}.jpg?v=4`;$('#rimg').src=f(n);$('#rimg').alt=`《可可國度》首版，第 ${n} / ${NP} 頁`;$('#pgno').textContent=`${n} / ${NP}`;
  [['#rprev',n-1],['#rnext',n+1]].forEach(([s,k])=>{const a=$(s);if(k<1||k>NP){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}else{a.href='#p-'+k;a.removeAttribute('aria-disabled')}});
  document.querySelectorAll('#thumbs a').forEach((a,i)=>{if(i+1===n){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
  if(n<NP){const im=new Image();im.src=f(n+1)}}
