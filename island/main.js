@@ -677,7 +677,7 @@ function makeLowPolyMountains() {
 function makeSunCard(sunTexture) {
   const root = new THREE.Group();
   const card = new THREE.Group();
-  const size = 4.1;
+  const size = 4.2;
   const material = new THREE.ShaderMaterial({
     uniforms: { uMap: { value: sunTexture } },
     transparent: true,
@@ -703,10 +703,13 @@ function makeSunCard(sunTexture) {
   });
   // sun.png 是 550×460：海豹太陽＋「KOKO LAND」手寫字
   const sun = new THREE.Mesh(new THREE.PlaneGeometry(size * (550 / 460), size), material);
+  // 先畫太陽（最遠的背景），避免前面立牌的透明邊把字切掉
+  sun.renderOrder = -10;
   card.add(sun);
   root.add(card);
   root.name = "seal-sun";
-  root.position.set(-0.35, 3.72, -6.25);
+  // 放高一點、遠一點：椰子樹和飛鳥的白色紙邊才不會擋到「KOKO LAND」字
+  root.position.set(-0.35, 4.2, -8.2);
   billboards.push(card);
   skyRoot.add(root);
 }
@@ -1005,7 +1008,7 @@ function finishLoading() {
     loader.classList.add("is-done");
     window.setTimeout(() => loader.setAttribute("hidden", ""), 700);
   }, reduceMotion ? 40 : 260);
-  window.setTimeout(() => hint.classList.add("is-quiet"), 5200);
+  if (hint) window.setTimeout(() => hint.classList.add("is-quiet"), 5200);
 }
 
 function showFatalError(error) {
@@ -1055,7 +1058,7 @@ async function init() {
   window.addEventListener("resize", resize, { passive: true });
 
   if (window.matchMedia("(pointer: coarse)").matches) {
-    hintCopy.textContent = "拖曳看島 · 雙指縮放 · 點點島民";
+    if (hintCopy) hintCopy.textContent = "拖曳看島 · 雙指縮放 · 點點島民";
   }
 
   resize();
@@ -1079,6 +1082,8 @@ async function init() {
       if (waterMaterial) waterMaterial.uniforms.uTime.value = elapsed * CONFIG.lake.rippleSpeed;
       updateRainbow(elapsed);
     }
+    // 海豹太陽永遠待在島的正後方：跟著鏡頭轉，旋轉時「KOKO LAND」字才不會跑出畫面被切掉
+    skyRoot.rotation.y = controls.getAzimuthalAngle();
     updateStandees(elapsed);
     updateBillboards();
     renderer.render(scene, camera);
