@@ -443,7 +443,7 @@
       }
     </style>
     <script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");</script>
-    <style>.embed .topbar{display:none}.embed .hint{opacity:.85}</style>
+    <style>.topbar,.motion-toggle{display:none!important}.back{position:fixed;left:18px;top:18px;z-index:20;padding:10px 18px;border-radius:999px;background:#fffaf0;border:2px solid #e8d9c4;box-shadow:0 3px 0 #e8d9c4;color:#4a3b3b;font:600 15px/1 system-ui,-apple-system,"PingFang TC",sans-serif;text-decoration:none}.back:hover{transform:translateY(-1px)}.embed .back{display:none}</style>
     <script type="importmap">
       {
         "imports": {
@@ -456,6 +456,7 @@
   <body>
     <a class="skip-link" href="#island-canvas">跳到 3D 可可國度</a>
     <div class="app">
+      <a class="back" href="../">← 回到首頁</a>
       <header class="topbar" aria-label="作品資訊">
         <div class="brand">
           <span class="brand__cn">可可國度</span>
