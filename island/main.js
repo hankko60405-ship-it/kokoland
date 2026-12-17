@@ -82,8 +82,8 @@ stage.insertBefore(renderer.domElement, loader);
 const controls = new OrbitControls(camera, renderer.domElement);
 // 嵌在首頁時（?embed）：關掉滾輪縮放，讓滑鼠滾輪照常捲動網頁
 const EMBED = document.documentElement.classList.contains("embed");
-if (EMBED) controls.enableZoom = false;
 controls.target.set(0, -0.35, 0.1);
+if (EMBED) { controls.enableZoom = false; controls.target.y += 1.3; camera.position.y += 1.3; camera.lookAt(controls.target); }
 controls.enableDamping = !reduceMotion;
 controls.dampingFactor = 0.055;
 controls.enablePan = false;
