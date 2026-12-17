@@ -280,65 +280,68 @@ function makeWatercolorPaperTexture() {
 }
 
 function makeIslandBody(outer) {
-  // 立體繪本式島體：一層層剪紙疊起來、越往下越小，每層頂端有奶油色紙緣和鉛筆線。
+  // 島底：一整塊平滑的倒錐土體，顏色由上往下漸層（沙色 → 番茄粉 → 可可色），疊水彩紙紋，頂緣一圈鉛筆線。
   const paperTexture = makeWatercolorPaperTexture();
-  
-  const layers = CONFIG.island.paperLayers;
-  const grassThickness = 0.26;
-  const thickness = (CONFIG.island.coneDepth - grassThickness) / (layers.length - 1);
-  const layerTop = (index) => (index === 0 ? -0.04 : -0.04 - grassThickness - (index - 1) * thickness);
-  const layerDepth = (index) => (index === 0 ? grassThickness : thickness) * 1.02;
-  const lineMaterial = new THREE.LineBasicMaterial({ color: 0x5c5960, transparent: true, opacity: 0.38 });
-  const lipMaterial = new THREE.MeshBasicMaterial({ color: 0xfff6e8, toneMapped: false });
-
-  layers.forEach((layer, index) => {
-    const t = index / (layers.length - 1);
-    const scale = 1 - Math.pow(t, 1.35) * 0.82;
-    const jitter = index * 0.37;
-    const pts = outer.map((p, i) => {
-      const wobble = 1 + Math.sin(i * 0.55 + jitter) * 0.025 * (index ? 1 : 0) + Math.sin(i * 1.7 + jitter * 2) * 0.012 * (index ? 1 : 0);
-      return new THREE.Vector2(p.x * scale * wobble, -p.z * scale * wobble);
-    });
-    const shape = new THREE.Shape(pts);
-    const geometry = new THREE.ExtrudeGeometry(shape, {
-      depth: layerDepth(index),
-      bevelEnabled: false,
-      curveSegments: 1,
-    });
-    geometry.rotateX(-Math.PI / 2);
-    const topY = layerTop(index);
-    geometry.translate(0, topY - layerDepth(index), 0);
-    // 自己算 UV：繞島一圈的角度 × 高度，紙紋才會均勻、不會變成馬賽克
-    const pos = geometry.getAttribute("position");
-    const uv = [];
-    for (let i = 0; i < pos.count; i += 1) {
-      const angle = Math.atan2(pos.getZ(i), pos.getX(i));
-      uv.push(angle * (2 / Math.PI), pos.getY(i) * 0.9 + index * 0.37);
+  const palette = CONFIG.island.paperLayers.map((c) => new THREE.Color(c));
+  const rings = 28;
+  const depth = CONFIG.island.coneDepth;
+  const n = outer.length;
+  const positions = [];
+  const colors = [];
+  const uvs = [];
+  const indices = [];
+  for (let r = 0; r <= rings; r += 1) {
+    const t = r / rings;
+    // 上緣先垂直一小段，再圓滑收成尖底
+    const scale = r === rings ? 0 : Math.min(1, Math.pow(1 - t, 0.9) * (1 + 0.35 * Math.sin(Math.PI * t * 0.9)));
+    const y = -0.04 - t * depth;
+    const soil = palette.slice(1);
+    const f = t * (soil.length - 1);
+    const i0 = Math.min(soil.length - 1, Math.floor(f));
+    const i1 = Math.min(soil.length - 1, i0 + 1);
+    const col = soil[i0].clone().lerp(soil[i1], f - i0);
+    for (let i = 0; i <= n; i += 1) {
+      const p = outer[i % n];
+      const wobble = 1 + Math.sin(i * 0.9 + r * 0.6) * 0.012 * t;
+      positions.push(p.x * scale * wobble, y, p.z * scale * wobble);
+      colors.push(col.r, col.g, col.b);
+      uvs.push((i / n) * 4, y * 0.9);
     }
-    geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-    const material = new THREE.MeshBasicMaterial({
-      color: layer,
-      map: paperTexture,
-    });
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.name = `paper-soil-layer-${index}`;
-    islandRoot.add(mesh);
-
-    if (index > 0) {
-      // 每層露出的紙緣（比上一層凸出的那一圈）
-      const lipShape = new THREE.Shape(pts.map((v) => v.clone().multiplyScalar(1.012)));
-      const lipGeometry = new THREE.ExtrudeGeometry(lipShape, { depth: 0.035, bevelEnabled: false, curveSegments: 1 });
-      lipGeometry.rotateX(-Math.PI / 2);
-      lipGeometry.translate(0, topY - 0.035, 0);
-      const lip = new THREE.Mesh(lipGeometry, lipMaterial);
-      lip.name = "paper-lip";
-      islandRoot.add(lip);
+  }
+  for (let r = 0; r < rings; r += 1) {
+    for (let i = 0; i < n; i += 1) {
+      const a = r * (n + 1) + i;
+      const b = a + n + 1;
+      indices.push(a, b, a + 1, a + 1, b, b + 1);
     }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
+  const material = new THREE.MeshBasicMaterial({
+    vertexColors: true,
+    map: paperTexture,
+    side: THREE.DoubleSide,
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = "smooth-paper-soil";
+  islandRoot.add(mesh);
 
-    const linePoints = pts.map((v) => new THREE.Vector3(v.x * 1.013, topY - 0.002, -v.y * 1.013));
-    const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(linePoints), lineMaterial);
-    line.name = "pencil-edge";
-    islandRoot.add(line);
+  // 草地厚邊
+  const grassShape = new THREE.Shape(outer.map((p) => new THREE.Vector2(p.x, -p.z)));
+  const grassGeometry = new THREE.ExtrudeGeometry(grassShape, { depth: 0.24, bevelEnabled: false, curveSegments: 1 });
+  grassGeometry.rotateX(-Math.PI / 2);
+  grassGeometry.translate(0, -0.28, 0);
+  const grass = new THREE.Mesh(grassGeometry, new THREE.MeshBasicMaterial({ color: palette[0] }));
+  grass.name = "grass-rim";
+  islandRoot.add(grass);
+
+  const lineMaterial = new THREE.LineBasicMaterial({ color: 0x5c5960, transparent: true, opacity: 0.4 });
+  [-0.04, -0.28].forEach((y) => {
+    const pts = outer.map((p) => new THREE.Vector3(p.x * 1.004, y, p.z * 1.004));
+    islandRoot.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), lineMaterial));
   });
 }
 
@@ -1030,7 +1033,6 @@ async function init() {
   makeTerrainTop(groundTexture, outer, lake);
   makeLakeWall(lake);
   makeWater(lake);
-  makeRoots(outer);
   makeSideWaterfalls();
   makeBackdropCards(sunTexture);
   makeRainbow();
