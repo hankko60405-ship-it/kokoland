@@ -98,6 +98,14 @@ section.page{display:none}section.page.on{display:block}
 @media(max-width:520px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}.arctop{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.ag .it img{transition:none}}
 .hero0{min-height:calc(100vh - 44px);display:grid;place-items:center;background:#fff}.hero0 .spin{margin:0;width:min(46vw,420px)}
+.goods{position:relative;background:#111;aspect-ratio:16/11;overflow:hidden;touch-action:pan-y}
+.goods h2{position:absolute;left:clamp(16px,3vw,40px);top:clamp(14px,2.4vw,32px);margin:0;color:#fff;font:400 clamp(44px,6vw,96px)/.9 "Instrument Serif",serif;z-index:0;pointer-events:none}
+.goods .gh{position:absolute;right:16px;bottom:14px;color:#9a9a9a;font:400 16px "Instrument Serif","Noto Serif TC",serif;z-index:0;pointer-events:none}
+.gd{position:absolute;display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 10px 18px #0009);transition:filter .2s}
+.gd img{width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.gd:active,.gd.drag{cursor:grabbing;filter:drop-shadow(0 22px 30px #000b)}
+.gd:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:760px){.goods{aspect-ratio:3/4}}
 .cover{margin:0 auto 36px;text-align:center}
 .book{display:block;width:min(100%,440px);margin:0 auto;box-shadow:0 1px 0 #0000000d,0 18px 40px -18px #0000004d,inset 0 0 0 1px #0000000d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .intro .book img{width:100%;margin:0}
@@ -232,8 +240,24 @@ SP.push(`<div class="hero0"><button class="spin" id="spin" type="button" aria-la
 SP.push(`<div class="sp"><div class="t"><img class="logo rk" src="img/cut/remember-koko.png" alt="Remember KOKO 勿忘可可"><p class="d">以虛擬國度來供奉，一個信仰、習慣、感恩的心，以及享受生活、吃飽、睡飽，生活不就是這樣嗎？</p><p class="d">一個不用害怕、每個人都被喜歡的地方。</p><div class="dots" aria-label="KOWALI 三位島主"><a href="#about" title="Wawa">W</a><a href="#about" title="Lili">L</a><a href="#about" title="Koko">K</a></div><a class="go" href="#p-1">翻開這本書 →</a><span class="no">BOOK・KOWALI 2026</span></div><div class="i"><a href="#p-1" aria-label="翻開《可可國度》"><img src="img/book/cover.jpg" alt="《可可國度》書的封面：手繪的可可國度插畫"></a></div></div>`);
 SP.push(`<div class="sp"><div class="t"><h2>Read</h2><p class="sub">可可國度・首版</p><p class="d">書的七個章節，就是《可可圓舞曲》的七支舞。</p><a class="go" href="#p-1">一頁一頁翻 →</a><span class="no">${NP0} PAGES</span></div><div class="i"><a href="#p-12" aria-label="翻到第 12 頁"><img src="img/book/p12.jpg" alt="《可可國度》翻書照：Welcome to KOKO LAND 頁" loading="lazy"></a></div></div>`);
 C.forEach(c=>SP.push(`<div class="sp"><div class="t"><h2>Chapter ${c[0]}</h2><p class="sub">${c[1]}</p><p class="d"><b>${c[2]}</b>　${c[3]}</p><p class="d">拍攝地點：${c[4]}</p><a class="go" href="#ch-${c[0]}">看這一章 →</a><span class="no">CHAPTER ${c[0]} / 7</span></div><div class="i${HAS.includes(c[0])?' fit':''}"><a href="#ch-${c[0]}" aria-label="Chapter ${c[0]}">${HAS.includes(c[0])?`<img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy">`:chCard(c)}</a></div></div>`));
+const G=[
+ ['bandana','Remember KOKO 方巾',5,20,21,6],['zine','《可可國度》ZINE',33,12,18,-4],
+ ['pass-lili','KOWALI AIRLINE 登機證酷卡・Lili',60,9,26,5],['pass-wawa','KOWALI AIRLINE 登機證酷卡・Wawa',58,21,26,-4],['pass-koko','KOWALI AIRLINE 登機證酷卡・Koko',62,33,26,3],
+ ['cream1','愛是 Cream 明信片 1',6,60,11,-8],['cream2','愛是 Cream 明信片 2',16,63,11,4],['cream3','愛是 Cream 明信片 3',26,65,11,-3],['cream4','愛是 Cream 明信片 4',36,61,11,9],
+ ['st-tomato','番茄造型貼紙',55,58,9,-10],['st-remember','Remember koko 貼紙',66,62,11,6],['st-dog1','狗狗貼紙',85,48,7,8],
+ ['st-dog2','狗狗貼紙',50,78,6.5,-6],['st-dog3','狗狗貼紙',84,72,6.5,5],['st-dog4','狗狗貼紙',72,78,6.5,-9]];
+SP.push(`<div class="goods" id="goods"><h2>Goods</h2>${G.map((g,i)=>`<div class="gd" tabindex="0" role="img" aria-label="${g[1]}（可以拖著移動，方向鍵也可以）" title="${g[1]}" style="left:${g[2]}%;top:${g[3]}%;width:${g[4]}%;transform:rotate(${g[5]}deg);z-index:${i+1}"><img src="img/goods/${g[0]}.webp" alt="" draggable="false"></div>`).join('')}<span class="gh">每一樣東西都可以拖著移動</span></div>`);
 W.filter(w=>w[0]!=='tomatocard').forEach(w=>SP.push(`<div class="sp"><div class="t"><h2${/[\u4e00-\u9fff]/.test(w[1])?' class="zh"':''}>${w[1]}</h2><p class="sub">${w[2]}</p><p class="d">${w[5]}</p><a class="go" href="#w-${w[0]}">看更多 →</a></div><div class="i${w[4]?' fit':''}"><a href="#w-${w[0]}" aria-label="${w[1]}"><img src="img/${w[3]}" alt="${w[1]}" loading="lazy"></a></div></div>`));
 $('#split').innerHTML=SP.join('');
+{let zt=100;const box=$('#goods');
+box.querySelectorAll('.gd').forEach(el=>{
+ el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('drag');el.style.zIndex=++zt;
+  const r=box.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,l=parseFloat(el.style.left),t=parseFloat(el.style.top);
+  const mv=ev=>{el.style.left=(l+(ev.clientX-sx)/r.width*100)+'%';el.style.top=(t+(ev.clientY-sy)/r.height*100)+'%'};
+  const up=()=>{el.classList.remove('drag');el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+ el.addEventListener('keydown',e=>{const k={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(!k)return;e.preventDefault();el.style.zIndex=++zt;el.style.left=(parseFloat(el.style.left)+k[0])+'%';el.style.top=(parseFloat(el.style.top)+k[1])+'%'})})}
+
 const A=[
  ['arc/tom35.webp','番茄','M'],['arc/mini82.webp','小番茄 O','M'],['cut/tomato-front.png','番茄小卡・正面','M'],
  ['arc/w62.webp','可可海豹','L'],['arc/mini94.webp','小番茄 B','S'],['arc/smash15.webp','壓扁的番茄','M'],['book/cover.jpg','《可可國度》封面','L'],
