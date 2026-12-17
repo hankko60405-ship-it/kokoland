@@ -156,7 +156,7 @@ section.page{display:none}section.page.on{display:block}
 .chg{border-top:0}.chg .ch{border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .sec{font:400 clamp(32px,4vw,52px)/1 "Instrument Serif",serif;margin:clamp(60px,9vw,120px) 16px 18px}
 .chimg{padding:0}.chimg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}.chfull{display:block;width:100%;max-width:400px;margin:0 auto;border:1px solid var(--line)}.src{font-size:12px;color:var(--soft);text-align:center;margin-top:12px}.src a{color:inherit}
-.chwrap{max-width:720px;margin:0 auto}.reel{display:flex;justify-content:center}.reel .instagram-media{margin:0 auto!important;min-width:280px!important;max-width:420px!important;width:100%!important}.reel blockquote a{display:block;padding:40px 16px;text-align:center;border:1px solid var(--line)}.todo{font-size:12px;color:var(--soft);text-align:center;border:1px dashed var(--line);padding:8px;margin-top:12px}
+.chwrap{max-width:720px;margin:0 auto}.reel{display:flex;flex-direction:column;align-items:center;gap:10px}.reel iframe{width:min(100%,400px);height:min(720px,calc(min(100vw - 32px,400px)*1.25 + 220px));border:1px solid var(--line);border-radius:4px;background:#fff}.reel .iglink{font:400 16px "Instrument Serif",serif;color:inherit}.todo{font-size:12px;color:var(--soft);text-align:center;border:1px dashed var(--line);padding:8px;margin-top:12px}
 .err{min-height:70vh;display:grid;place-content:center;text-align:center;gap:14px;padding:40px 16px}.err .tw{font-size:clamp(14px,2vw,20px);color:#111}.err p{margin:0;color:var(--soft)}.err a{font-size:11px;letter-spacing:.08em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .boot{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-content:center;text-align:center;transition:opacity .5s}.boot.off{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.boot{transition:none}}
@@ -240,8 +240,7 @@ const C=[
 const tw='Welcome to KOKOLAND&lt;3 Welcome to KOKOLAND&lt;3';
 const HAS=[1,2,3,4,6,7];
 const REEL={1:'DV2P7Rkif-j',2:'DVybrYTiZYI',3:'DVycNNJiTWG',4:'DVyc4FQiXrX',6:'DVye8CFia1Y',7:'DYqTYUNTUpl'};
-const reel=n=>`<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/${REEL[n]}/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/${REEL[n]}/" target="_blank" rel="noopener">在 Instagram 看 Chapter ${n} 的舞蹈影片 →</a></blockquote></div>`;
-function igEmbed(){if(window.instgrm){instgrm.Embeds.process();return}if(document.getElementById('igjs'))return;const j=document.createElement('script');j.id='igjs';j.async=true;j.src='https://www.instagram.com/embed.js';document.body.appendChild(j)}
+const reel=n=>`<div class="reel"><iframe src="https://www.instagram.com/reel/${REEL[n]}/embed/" title="Chapter ${n} 舞蹈影片" loading="lazy" allowfullscreen scrolling="no"></iframe><a class="iglink" href="https://www.instagram.com/reel/${REEL[n]}/" target="_blank" rel="noopener">在 Instagram 打開 →</a></div>`;
 const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[5]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[5]} 0%,${c[5]}99 45%,#e9e9e9 100%)"></div></div>`;
 const NP0=23;
 const SP=[];
@@ -364,7 +363,7 @@ function showP(n){cur=n;const f=k=>`img/book/p${String(k).padStart(2,'0')}.jpg`;
  if(n<NP){const im=new Image();im.src=f(n+1)}}
 addEventListener('keydown',e=>{if(!$('#reader').classList.contains('on'))return;if(e.key==='ArrowRight'&&cur<NP)location.hash='p-'+(cur+1);if(e.key==='ArrowLeft'&&cur>1)location.hash='p-'+(cur-1)});
 const route=()=>{let h=location.hash.slice(1);let page='work';const pm=h.match(/^p-(\d+)$/);
- if(h.startsWith('w-')&&W.some(w=>'w-'+w[0]===h)){page='detail';show(h.slice(2))}else if(/^ch-[1-7]$/.test(h)){page='detail';showCh(+h.slice(3));if(REEL[+h.slice(3)])igEmbed()}else if(pm&&+pm[1]>=1&&+pm[1]<=NP){page='reader';showP(+pm[1])}else if(h==='about')page='about';else if(h==='archive')page='archive';else if(h&&h!=='work')page='e404';
+ if(h.startsWith('w-')&&W.some(w=>'w-'+w[0]===h)){page='detail';show(h.slice(2))}else if(/^ch-[1-7]$/.test(h)){page='detail';showCh(+h.slice(3))}else if(pm&&+pm[1]>=1&&+pm[1]<=NP){page='reader';showP(+pm[1])}else if(h==='about')page='about';else if(h==='archive')page='archive';else if(h&&h!=='work')page='e404';
  document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id===page));
  document.querySelectorAll('#nav a').forEach(a=>{const on=(page==='about'?'#about':page==='archive'?'#archive':page==='reader'?'#p-1':'#work')===a.getAttribute('href');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(h&&page!=='reader')scrollTo(0,0);if(page==='reader')scrollTo(0,0)};
