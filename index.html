@@ -284,7 +284,7 @@ const wz=g=>WZ[g].map((r,i)=>{const[x,y]=WZS[i%WZS.length],big=WZ[g].length<=2,w
 const REEL={1:'DV2P7Rkif-j',2:'DVybrYTiZYI',3:'DVycNNJiTWG',4:'DVyc4FQiXrX',6:'DVye8CFia1Y',7:'DYqTYUNTUpl'};
 const reel=n=>`<div class="reel"><iframe src="https://www.instagram.com/reel/${REEL[n]}/embed/" title="Chapter ${n} 舞蹈影片" loading="lazy" allowfullscreen scrolling="no"></iframe><a class="iglink" href="https://www.instagram.com/reel/${REEL[n]}/" target="_blank" rel="noopener">在 Instagram 打開 →</a></div>`;
 const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[5]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[5]} 0%,${c[5]}99 45%,#e9e9e9 100%)"></div></div>`;
-const NP0=15;
+const NP0=14;
 const SP=[];
 const ISL=`<section class="isl" id="isl" aria-label="3D 可可國度島"><iframe src="island/?embed" title="可可國度 3D 立體島，可以拖曳旋轉" loading="lazy"></iframe><a class="isl-go" href="island/">打開 3D 可可國度 →</a></section>`;
 SP.push(`<div class="hero0"><button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button></div>`);
@@ -411,9 +411,9 @@ function show(id){
  <div class="shots">${w[6].map((f,k)=>`<img class="${w[6].length===1||(k===0&&w[6].length%2===1)?'wide':''}" src="img/${f}" alt="${w[1]} ${k+1}" loading="lazy">`).join('')}</div>
  <div class="next"><a href="#w-${pv[0]}">← ${pv[1]}</a><a href="#work">All work</a><a href="#w-${n[0]}">${n[1]} →</a></div>`;
 }
-const NP=15;let cur=1;
-$('#thumbs').innerHTML=Array.from({length:NP},(_,i)=>`<a href="#p-${i+1}" aria-label="第 ${i+1} 頁"><img src="img/book/v${String(i+1).padStart(2,'0')}.jpg?v=8" alt="" loading="lazy"></a>`).join('');
-function showP(n){cur=n;const f=k=>`img/book/v${String(k).padStart(2,'0')}.jpg?v=8`;$('#rimg').src=f(n);$('#rimg').alt=`《可可國度》預覽，第 ${n} / ${NP} 頁`;$('#pgno').textContent=`${n} / ${NP}`;
+const NP=14;let cur=1;
+$('#thumbs').innerHTML=Array.from({length:NP},(_,i)=>`<a href="#p-${i+1}" aria-label="第 ${i+1} 頁"><img src="img/book/v${String(i+1).padStart(2,'0')}.jpg?v=9" alt="" loading="lazy"></a>`).join('');
+function showP(n){cur=n;const f=k=>`img/book/v${String(k).padStart(2,'0')}.jpg?v=9`;$('#rimg').src=f(n);$('#rimg').alt=`《可可國度》預覽，第 ${n} / ${NP} 頁`;$('#pgno').textContent=`${n} / ${NP}`;
  [['#rprev',n-1],['#rnext',n+1]].forEach(([s,k])=>{const a=$(s);if(k<1||k>NP){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}else{a.href='#p-'+k;a.removeAttribute('aria-disabled')}});
  document.querySelectorAll('#thumbs a').forEach((a,i)=>{if(i+1===n){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
  if(n<NP){const im=new Image();im.src=f(n+1)}}
