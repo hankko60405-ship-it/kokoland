@@ -27,11 +27,10 @@ section.page{display:none}section.page.on{display:block}
 #work{position:relative}
 .isl{position:relative;height:min(92vh,860px);background:#f4b9c4;overflow:hidden}
 .isl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media(pointer:coarse){.isl iframe{pointer-events:none}}
 .isl::before,.isl::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
 .isl::before{top:0;height:12%;background:linear-gradient(#fff,#fff0)}
 .isl::after{bottom:0;height:14%;background:linear-gradient(#fff0,#fff)}
-.isl-go{position:absolute;right:16px;bottom:16px;z-index:2;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:#fff8ef;color:#111;font-size:13px;box-shadow:0 2px 0 #0002}
-.isl-go:hover{background:#fff}
 .rb{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
 /* 彩虹只走在背景上：圖片、文字、商品、價目都疊在它上面 */
 .isl,#split .sp .i,.plist .pl-c,.plist .pl-h,.ckin .ck,.goods .gd,.goods h2{position:relative;z-index:2}
@@ -286,7 +285,7 @@ const reel=n=>`<div class="reel"><iframe src="https://www.instagram.com/reel/${R
 const chCard=(c,big)=>HAS.includes(c[0])?(big?`<img class="chfull" src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面">`:`<div class="ch chimg"><img src="img/chapters/ch${c[0]}.jpg" alt="Chapter ${c[0]} 舞蹈影片封面" loading="lazy"></div>`):`<div class="ch${big?' big':''}"><div class="chtop"><span>CHAPTER${c[0]}</span><span>KOKOLAND</span></div><div class="tw" style="color:${c[5]}">${Array(big?9:6).fill(tw).join('<br>')}</div><div class="orb" style="background:radial-gradient(circle,${c[5]} 0%,${c[5]}99 45%,#e9e9e9 100%)"></div></div>`;
 const NP0=14;
 const SP=[];
-const ISL=`<section class="isl" id="isl" aria-label="3D 可可國度島"><iframe src="island/?embed" title="可可國度 3D 立體島，可以拖曳旋轉" loading="lazy"></iframe><a class="isl-go" href="island/">打開 3D 可可國度 →</a></section>`;
+const ISL=`<section class="isl" id="isl" aria-label="3D 可可國度島"><iframe src="island/?embed" title="可可國度 3D 立體島，可以拖曳旋轉" loading="lazy"></iframe></section>`;
 SP.push(`<div class="hero0"><button class="spin" id="spin" type="button" aria-label="可可國度識別小卡，點一下暫停或繼續旋轉"><span class="c3"><img class="f" src="img/cut/tomato-front.png" alt="番茄小卡正面：Koko-Land"><img class="b" src="img/cut/tomato-back.png" alt="番茄小卡背面：KOKO LAND 與 Instagram QR code"></span></button></div>`);
 SP.push(`<div class="sp"><div class="t"><img class="logo rk" src="img/cut/remember-koko.png" alt="Remember KOKO 勿忘可可"><p class="d">以虛擬國度來供奉，一個信仰、習慣、感恩的心，以及享受生活、吃飽、睡飽，生活不就是這樣嗎？</p><p class="d">一個不用害怕、每個人都被喜歡的地方</p><div class="dots" aria-label="KOWALI 三位島主"><a href="#about" title="Wawa">W</a><a href="#about" title="Lili">L</a><a href="#about" title="Koko">K</a></div><a class="go" href="#p-1">翻開這本書 →</a><span class="no">BOOK・KOWALI 2026</span></div><div class="i"><a href="#p-1" aria-label="翻開《可可國度》"><img src="img/book/cover.jpg" alt="《可可國度》書的封面：手繪的可可國度插畫"></a></div></div>`);
 SP.push(`<div class="sp"><div class="t"><h2>Read</h2><p class="sub">可可國度・預覽</p><p class="d">書的七個章節，就是《可可圓舞曲》的七支舞</p><a class="go" href="#p-1">一頁一頁翻 →</a><span class="no">${NP0} PAGES</span></div><div class="i"><a href="#p-2" aria-label="翻到第 2 頁"><img src="img/book/v02.jpg" alt="《可可國度》翻書照：Welcome to KOKO LAND 頁" loading="lazy"></a></div></div>`);
